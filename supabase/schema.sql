@@ -1,5 +1,5 @@
 -- ==============================================================================
--- HOME PLATE - Complete Supabase PostgreSQL Database Schema
+-- HOMEPLATE - Complete Supabase PostgreSQL Database Schema
 -- “Fresh Homemade Food, Delivered to Your Doorstep”
 -- ==============================================================================
 
@@ -289,7 +289,7 @@ begin
   values (
     new.id,
     new.email,
-    coalesce(new.raw_user_meta_data->>'full_name', 'Home Plate User'),
+    coalesce(new.raw_user_meta_data->>'full_name', 'HomePlate User'),
     coalesce(new.raw_user_meta_data->>'avatar_url', ''),
     coalesce(new.raw_user_meta_data->>'role', 'customer')
   );
@@ -384,7 +384,7 @@ create policy "Admins have full access to deliveries" on public.deliveries for a
 );
 
 -- ==============================================================================
--- HOME PLATE - Phase 1 Schema Additions (Settings, Compliance, Payouts, Governance)
+-- HOMEPLATE - Phase 1 Schema Additions (Settings, Compliance, Payouts, Governance)
 -- ==============================================================================
 
 -- 16. APP SETTINGS (Configurable business variables)

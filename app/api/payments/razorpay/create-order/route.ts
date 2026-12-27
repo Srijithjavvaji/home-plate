@@ -1,4 +1,4 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { createRazorpayOrder, razorpayKeyId } from "@/lib/razorpay";
 import { store } from "@/lib/data/store";
 
@@ -91,7 +91,7 @@ export async function POST(request: Request) {
       },
     });
 
-    // Create Home Plate Order (with multi-seller split support)
+    // Create HomePlate Order (with multi-seller split support)
     const newOrder = await store.createOrder({
       customer_id: customerId || "u0000000-0000-0000-0000-000000000001",
       delivery_address: deliveryAddress,

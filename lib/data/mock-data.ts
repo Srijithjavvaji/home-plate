@@ -1,8 +1,7 @@
-﻿import {
+import {
   Category,
   Food,
   Order,
-  Profile,
   Review,
   Seller,
   Coupon,
@@ -14,20 +13,21 @@
   SellerPayout,
   Complaint,
   Refund,
-  AdminAuditLog
+  AdminAuditLog,
 } from "../supabase/types";
 
 // ==============================================================================
-// 1. PRODUCT CATEGORIES (Per Home Plate Specification)
-// Traditional homemade snacks, Homemade sweets, Pickles, Podis, Healthy snacks, Regional specialities
+// 1. PRODUCT CATEGORIES (Authentic Homemade Food Marketplace)
+// Every category uses a UNIQUE local photograph that matches its category name.
 // ==============================================================================
 export const INITIAL_CATEGORIES: Category[] = [
   {
     id: "cat-snacks",
     name: "Traditional Homemade Snacks",
     slug: "traditional-snacks",
-    description: "Crispy hand-rolled murukulu, janthikalu, chekodilu, and savoury teatime crunchies made with cold-pressed oils",
-    image_url: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&auto=format&fit=crop&q=80",
+    description:
+      "Crispy hand-rolled murukku, chakli, chekkalu, chekodilu, and savoury mixture made with cold-pressed oils",
+    image_url: "/images/categories/traditional-snacks.jpg",
     icon: "Utensils",
     is_active: true,
   },
@@ -35,8 +35,9 @@ export const INITIAL_CATEGORIES: Category[] = [
     id: "cat-sweets",
     name: "Homemade Sweets",
     slug: "homemade-sweets",
-    description: "Pure country cow ghee sunnundalu, melt-in-mouth kaja, besan laddoos, and festive sweets crafted by homemakers",
-    image_url: "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?w=600&auto=format&fit=crop&q=80",
+    description:
+      "Pure country cow ghee sunnundalu, roasted besan laddus, and festive jaggery sweets crafted by homemakers",
+    image_url: "/images/categories/homemade-sweets.jpg",
     icon: "Cake",
     is_active: true,
   },
@@ -44,8 +45,9 @@ export const INITIAL_CATEGORIES: Category[] = [
     id: "cat-pickles",
     name: "Pickles",
     slug: "pickles",
-    description: "Sun-cured Andhra avakaya, spicy tangy gongura, tender mango, and citron pachadi aged with stone-ground spices",
-    image_url: "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&auto=format&fit=crop&q=80",
+    description:
+      "Sun-cured Andhra avakaya, spicy tangy gongura pachadi, and heritage pickles aged with stone-ground spices",
+    image_url: "/images/categories/homemade-pickles.jpg",
     icon: "Package",
     is_active: true,
   },
@@ -53,8 +55,9 @@ export const INITIAL_CATEGORIES: Category[] = [
     id: "cat-podis",
     name: "Podis",
     slug: "podis",
-    description: "Aromatic coarse spice gunpowders: kandi podi, karivepaku podi, nalla karam, and roasted lentil blends for hot rice & ghee",
-    image_url: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&auto=format&fit=crop&q=80",
+    description:
+      "Aromatic coarse spice podis: kandi podi, karivepaku podi, and roasted lentil blends for hot rice & ghee",
+    image_url: "/images/categories/homemade-podis.jpg",
     icon: "Sparkles",
     is_active: true,
   },
@@ -62,8 +65,9 @@ export const INITIAL_CATEGORIES: Category[] = [
     id: "cat-healthy",
     name: "Healthy Snacks",
     slug: "healthy-snacks",
-    description: "Diabetic-friendly roasted millet mixtures, flaxseed crackers, jaggery energy bites, and baked high-protein nibbles",
-    image_url: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&auto=format&fit=crop&q=80",
+    description:
+      "Wholesome roasted millet mixtures, high-protein lentil nibbles, and low-oil traditional snack blends",
+    image_url: "/images/categories/healthy-snacks.jpg",
     icon: "Salad",
     is_active: true,
   },
@@ -71,15 +75,16 @@ export const INITIAL_CATEGORIES: Category[] = [
     id: "cat-regional",
     name: "Regional Specialities",
     slug: "regional-specialities",
-    description: "Authentic geographical delicacies: Atreyapuram Pootharekulu, Telangana Sakinalu, Bellam Gavvalu, and Madugula Halwa",
-    image_url: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80",
+    description:
+      "Authentic regional delicacies: Atreyapuram Pootharekulu, Telangana Sakinalu, and heirloom festive treats",
+    image_url: "/images/categories/regional-specialities.jpg",
     icon: "Crown",
     is_active: true,
   },
 ];
 
 // ==============================================================================
-// 2. CATEGORY COMMISSIONS (Configurable percentage by category)
+// 2. CATEGORY COMMISSIONS
 // ==============================================================================
 export const INITIAL_CATEGORY_COMMISSIONS: CategoryCommission[] = [
   { id: "cc-1", category_id: "cat-snacks", commission_percentage: 12.0 },
@@ -102,7 +107,7 @@ export const INITIAL_APP_SETTINGS: AppSetting[] = [
     id: "set-5",
     key: "hyderabad_service_pincodes",
     value: ["500001","500002","500003","500004","500008","500016","500032","500033","500034","500081","500082","500084","500089","500090"],
-    description: "Active Hyderabad service PIN codes"
+    description: "Active Hyderabad service PIN codes",
   },
 ];
 
@@ -121,13 +126,13 @@ export const INITIAL_SELLERS: Seller[] = [
     pincode: "500034",
     phone: "+91 98765 11004",
     latitude: 17.4156,
-    longitude: 78.4350,
+    longitude: 78.435,
     fssai_number: "PENDING_FSSAI_ACK_98214",
     rating: 0,
     total_ratings: 0,
     status: "pending",
     is_verified: false,
-    banner_url: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200",
+    banner_url: "/images/foods/avakaya-pickle.jpg",
     logo_url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200",
   },
   {
@@ -141,21 +146,21 @@ export const INITIAL_SELLERS: Seller[] = [
     pincode: "500072",
     phone: "+91 98765 11005",
     latitude: 17.4842,
-    longitude: 78.3970,
+    longitude: 78.397,
     fssai_number: "REJECTED_DOCS_INCOMPLETE",
     rating: 0,
     total_ratings: 0,
     status: "rejected",
     is_verified: false,
-    banner_url: "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=1200",
+    banner_url: "/images/foods/bellam-sunnundalu.jpg",
     logo_url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200",
   },
-
   {
     id: "11111111-aaaa-1111-aaaa-111111111111",
     user_id: "s0000000-0000-0000-0000-000000000001",
     kitchen_name: "Ammamma's Traditional Kitchen",
-    description: "Homemaker Lakshmi Devi prepares heirloom Godavari-style pickles, stone-ground podis, and pure cow ghee sunnundalu passed down over 3 generations.",
+    description:
+      "Homemaker Lakshmi Devi prepares heirloom Godavari-style pickles, stone-ground podis, and pure cow ghee sunnundalu passed down over 3 generations.",
     address: "Flat 302, Green Meadows, Madhapur",
     city: "Hyderabad",
     state: "Telangana",
@@ -168,14 +173,15 @@ export const INITIAL_SELLERS: Seller[] = [
     total_ratings: 184,
     status: "approved",
     is_verified: true,
-    banner_url: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&auto=format&fit=crop&q=80",
+    banner_url: "/images/foods/kandi-podi.jpg",
     logo_url: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80",
   },
   {
     id: "22222222-bbbb-2222-bbbb-222222222222",
     user_id: "s0000000-0000-0000-0000-000000000002",
     kitchen_name: "Gayatri's Millet & Healthy Kitchen",
-    description: "Certified nutritionist and passionate home cook crafting guilt-free roasted millet mixtures, organic jaggery dry-fruit laddoos, and diabetic-safe podis.",
+    description:
+      "Certified nutritionist and passionate home cook crafting guilt-free roasted millet mixtures, organic jaggery laddus, and aromatic curry-leaf podis.",
     address: "Villa 12, Palm Springs, Jubilee Hills",
     city: "Hyderabad",
     state: "Telangana",
@@ -188,33 +194,34 @@ export const INITIAL_SELLERS: Seller[] = [
     total_ratings: 128,
     status: "approved",
     is_verified: true,
-    banner_url: "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=1200&auto=format&fit=crop&q=80",
+    banner_url: "/images/foods/millet-mixture.jpg",
     logo_url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80",
   },
   {
     id: "33333333-cccc-3333-cccc-333333333333",
     user_id: "s0000000-0000-0000-0000-000000000003",
     kitchen_name: "Godavari Heritage Delicacies",
-    description: "Authentic regional culinary treasures including paper-thin Atreyapuram Pootharekulu, crispy Sakinalu, and stone-pressed Gongura Nilva Pachadi.",
+    description:
+      "Authentic regional culinary treasures including paper-thin Atreyapuram Pootharekulu, crispy Murukku & Chekkalu, Telangana Sakinalu, and Gongura Nilva Pachadi.",
     address: "Plot 45, Srinagar Colony, Banjara Hills",
     city: "Hyderabad",
     state: "Telangana",
     pincode: "500034",
     phone: "+91 98765 11003",
     latitude: 17.4156,
-    longitude: 78.4350,
+    longitude: 78.435,
     fssai_number: "23621001000129",
     rating: 4.95,
     total_ratings: 210,
     status: "approved",
     is_verified: true,
-    banner_url: "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=1200&auto=format&fit=crop&q=80",
+    banner_url: "/images/foods/chekodilu-murukulu.jpg",
     logo_url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
   },
 ];
 
 // ==============================================================================
-// 5. PRODUCTS (Compliant Homemade Food Catalog)
+// 5. PRODUCTS (Authentic Homemade Snacks Catalog — Every Product Has a Unique Matching Photo)
 // ==============================================================================
 export const INITIAL_FOODS: Food[] = [
   {
@@ -223,15 +230,16 @@ export const INITIAL_FOODS: Food[] = [
     category_id: "cat-pickles",
     name: "Sun-Cured Andhra Avakaya Mango Pickle",
     slug: "andhra-avakaya-mango-pickle",
-    description: "Handcrafted sour raw mangoes cured in cold-pressed gingelly oil, stone-ground Guntur red chili powder, mustard seeds, and sea salt. Aged naturally in porcelain jars.",
-    price: 249.00,
-    original_price: 299.00,
+    description:
+      "Handcrafted sour raw mangoes cured in cold-pressed gingelly oil, stone-ground Guntur red chili powder, mustard seeds, and sea salt. Aged naturally in porcelain barni jars.",
+    price: 249.0,
+    original_price: 299.0,
     is_veg: true,
     is_available: true,
     prep_time_minutes: 15,
     ingredients: ["Raw Mango", "Cold-Pressed Gingelly Oil", "Guntur Red Chili", "Mustard Powder", "Fenugreek", "Garlic", "Sea Salt"],
     allergens: ["Mustard"],
-    serving_info: "Jar (500g Net Weight)",
+    serving_info: "Ceramic Jar (500g Net Weight)",
     net_weight: "500g",
     shelf_life_days: 180,
     prep_date: "2026-10-15",
@@ -241,7 +249,7 @@ export const INITIAL_FOODS: Food[] = [
     rating: 4.9,
     total_reviews: 142,
     is_featured: true,
-    image_url: "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=800&auto=format&fit=crop&q=80",
+    image_url: "/images/foods/avakaya-pickle.jpg",
   },
   {
     id: "f0000002-0000-0000-0000-000000000002",
@@ -249,15 +257,16 @@ export const INITIAL_FOODS: Food[] = [
     category_id: "cat-podis",
     name: "Grandmother Special Kandi Podi (Gunpowder)",
     slug: "grandmothers-kandi-podi",
-    description: "Roasted toor dal, chana dal, cumin, hing, and dried red chilies hand-pounded to perfection. Mix with steaming hot rice and melted pure ghee.",
-    price: 180.00,
-    original_price: 220.00,
+    description:
+      "Roasted toor dal, chana dal, cumin, hing, and dried red chilies hand-pounded to perfection. Mix with steaming hot rice and melted pure cow ghee.",
+    price: 180.0,
+    original_price: 220.0,
     is_veg: true,
     is_available: true,
     prep_time_minutes: 10,
     ingredients: ["Toor Dal", "Chana Dal", "Moong Dal", "Dry Red Chilies", "Cumin", "Asafoetida (Hing)", "Rock Salt"],
     allergens: [],
-    serving_info: "Pouch (250g Net Weight)",
+    serving_info: "Kraft Pouch (250g Net Weight)",
     net_weight: "250g",
     shelf_life_days: 90,
     prep_date: "2026-10-25",
@@ -267,23 +276,24 @@ export const INITIAL_FOODS: Food[] = [
     rating: 4.95,
     total_reviews: 98,
     is_featured: true,
-    image_url: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=800&auto=format&fit=crop&q=80",
+    image_url: "/images/foods/kandi-podi.jpg",
   },
   {
     id: "f0000003-0000-0000-0000-000000000003",
     seller_id: "11111111-aaaa-1111-aaaa-111111111111",
     category_id: "cat-sweets",
-    name: "Pure Cow Ghee Bellam Sunnundalu",
+    name: "Pure Cow Ghee Bellam Sunnundalu (Laddu)",
     slug: "pure-cow-ghee-bellam-sunnundalu",
-    description: "Roasted black gram (urad dal) sweetened with organic unrefined palm jaggery and bound with generous aromatic pure desi cow ghee. High in protein & calcium.",
-    price: 299.00,
-    original_price: 350.00,
+    description:
+      "Roasted black gram (urad dal) sweetened with organic unrefined palm jaggery and bound with generous aromatic pure desi cow ghee. High in protein & calcium.",
+    price: 299.0,
+    original_price: 350.0,
     is_veg: true,
     is_available: true,
     prep_time_minutes: 20,
     ingredients: ["Roasted Whole Urad Dal", "Organic Bellam (Jaggery)", "Desi Cow Ghee", "Cardamom"],
     allergens: ["Dairy"],
-    serving_info: "Box of 10 Pieces (400g)",
+    serving_info: "Box of 10 Laddus (400g)",
     net_weight: "400g",
     shelf_life_days: 30,
     prep_date: "2026-10-28",
@@ -293,17 +303,18 @@ export const INITIAL_FOODS: Food[] = [
     rating: 4.88,
     total_reviews: 64,
     is_featured: true,
-    image_url: "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?w=800&auto=format&fit=crop&q=80",
+    image_url: "/images/foods/bellam-sunnundalu.jpg",
   },
   {
     id: "f0000004-0000-0000-0000-000000000004",
     seller_id: "33333333-cccc-3333-cccc-333333333333",
     category_id: "cat-snacks",
-    name: "Traditional Crunchy Chekodilu & Murukulu",
+    name: "Traditional Crunchy Murukku & Chekodilu",
     slug: "traditional-chekodilu-murukulu",
-    description: "Golden rice flour ring snacks kneaded with toasted cumin, ajwain, sesame seeds, and butter, crisp-fried in cold-pressed groundnut oil. The authentic festive crunch.",
-    price: 160.00,
-    original_price: 190.00,
+    description:
+      "Golden spiral murukku coils and rice flour chekodilu rings kneaded with toasted cumin, ajwain, sesame seeds, and butter, crisp-fried in cold-pressed groundnut oil.",
+    price: 160.0,
+    original_price: 190.0,
     is_veg: true,
     is_available: true,
     prep_time_minutes: 15,
@@ -319,7 +330,7 @@ export const INITIAL_FOODS: Food[] = [
     rating: 4.82,
     total_reviews: 73,
     is_featured: true,
-    image_url: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80",
+    image_url: "/images/foods/chekodilu-murukulu.jpg",
   },
   {
     id: "f0000005-0000-0000-0000-000000000005",
@@ -327,9 +338,10 @@ export const INITIAL_FOODS: Food[] = [
     category_id: "cat-healthy",
     name: "Multi-Millet Roasted Mixture with Curry Leaves",
     slug: "multi-millet-roasted-mixture",
-    description: "Lightly roasted foxtail, ragi, and jowar flakes tossed with roasted peanuts, curry leaves, crushed pepper, and turmeric. Zero refined oil, 100% wholesome snacking.",
-    price: 199.00,
-    original_price: 240.00,
+    description:
+      "Lightly roasted foxtail, ragi, and jowar flakes tossed with roasted peanuts, curry leaves, crushed pepper, and turmeric. Zero refined oil, 100% wholesome snacking.",
+    price: 199.0,
+    original_price: 240.0,
     is_veg: true,
     is_available: true,
     prep_time_minutes: 10,
@@ -344,8 +356,8 @@ export const INITIAL_FOODS: Food[] = [
     preparation_type: "batch_packed",
     rating: 4.9,
     total_reviews: 51,
-    is_featured: false,
-    image_url: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&auto=format&fit=crop&q=80",
+    is_featured: true,
+    image_url: "/images/foods/millet-mixture.jpg",
   },
   {
     id: "f0000006-0000-0000-0000-000000000006",
@@ -353,9 +365,10 @@ export const INITIAL_FOODS: Food[] = [
     category_id: "cat-regional",
     name: "Atreyapuram Bellam Dry Fruit Pootharekulu",
     slug: "atreyapuram-bellam-pootharekulu",
-    description: "The pride of East Godavari: wafer-thin rice starch edible paper sheets stuffed with organic jaggery powder, pure melted ghee, crushed cashews, and almonds.",
-    price: 349.00,
-    original_price: 399.00,
+    description:
+      "The pride of East Godavari: wafer-thin rice starch edible paper sheets stuffed with organic jaggery powder, pure melted ghee, crushed cashews, and almonds.",
+    price: 349.0,
+    original_price: 399.0,
     is_veg: true,
     is_available: true,
     prep_time_minutes: 20,
@@ -371,12 +384,66 @@ export const INITIAL_FOODS: Food[] = [
     rating: 5.0,
     total_reviews: 114,
     is_featured: true,
-    image_url: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80",
+    image_url: "/images/foods/pootharekulu.jpg",
+  },
+  {
+    id: "f0000007-0000-0000-0000-000000000007",
+    seller_id: "33333333-cccc-3333-cccc-333333333333",
+    category_id: "cat-snacks",
+    name: "Crispy Andhra Pappu Chekkalu (Rice Crackers)",
+    slug: "crispy-andhra-chekkalu",
+    description:
+      "Hand-flattened crunchy rice flour crackers studded with soaked chana dal, fresh curry leaves, ginger, green chilies, and toasted white sesame seeds.",
+    price: 165.0,
+    original_price: 195.0,
+    is_veg: true,
+    is_available: true,
+    prep_time_minutes: 15,
+    ingredients: ["Rice Flour", "Chana Dal", "Sesame Seeds", "Fresh Curry Leaves", "Green Chili", "Cumin", "Butter", "Cold-Pressed Groundnut Oil"],
+    allergens: ["Dairy", "Sesame"],
+    serving_info: "Pack (300g Net Weight)",
+    net_weight: "300g",
+    shelf_life_days: 45,
+    prep_date: "2026-10-27",
+    pack_date: "2026-10-28",
+    best_before_date: "2026-12-12",
+    preparation_type: "batch_packed",
+    rating: 4.86,
+    total_reviews: 82,
+    is_featured: true,
+    image_url: "/images/foods/andhra-chekkalu.jpg",
+  },
+  {
+    id: "f0000008-0000-0000-0000-000000000008",
+    seller_id: "22222222-bbbb-2222-bbbb-222222222222",
+    category_id: "cat-sweets",
+    name: "Homemade Pure Ghee Besan Laddu",
+    slug: "homemade-besan-laddu",
+    description:
+      "Slow-roasted coarse gram flour (besan) stirred lovingly in pure desi cow ghee with cardamom and raw sugar, studded with golden roasted almonds and pistachios.",
+    price: 279.0,
+    original_price: 320.0,
+    is_veg: true,
+    is_available: true,
+    prep_time_minutes: 20,
+    ingredients: ["Coarse Besan (Gram Flour)", "Pure Desi Cow Ghee", "Organic Raw Sugar", "Cardamom", "Almonds", "Pistachios"],
+    allergens: ["Dairy", "Tree Nuts"],
+    serving_info: "Box of 10 Laddus (400g)",
+    net_weight: "400g",
+    shelf_life_days: 30,
+    prep_date: "2026-10-29",
+    pack_date: "2026-10-29",
+    best_before_date: "2026-11-28",
+    preparation_type: "traditional",
+    rating: 4.92,
+    total_reviews: 91,
+    is_featured: true,
+    image_url: "/images/foods/besan-laddu.jpg",
   },
 ];
 
 // ==============================================================================
-// 6. INITIAL ORDERS & MULTI-SELLER SPLIT MOCK RECORDS
+// 6. INITIAL ORDERS
 // ==============================================================================
 export const INITIAL_ORDERS: Order[] = [
   {
@@ -393,13 +460,13 @@ export const INITIAL_ORDERS: Order[] = [
       state: "Telangana",
       pincode: "500008",
       latitude: 17.4065,
-      longitude: 78.3970,
+      longitude: 78.397,
     },
     status: "delivered",
-    subtotal: 429.00,
-    delivery_fee: 40.00,
-    discount_amount: 50.00,
-    total_amount: 419.00,
+    subtotal: 429.0,
+    delivery_fee: 40.0,
+    discount_amount: 50.0,
+    total_amount: 419.0,
     payment_method: "razorpay",
     payment_status: "paid",
     razorpay_order_id: "order_mock_1001",
@@ -412,20 +479,20 @@ export const INITIAL_ORDERS: Order[] = [
         order_id: "ord_1001",
         food_id: "f0000001-0000-0000-0000-000000000001",
         food_name: "Sun-Cured Andhra Avakaya Mango Pickle",
-        food_image: "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=800&auto=format&fit=crop&q=80",
-        unit_price: 249.00,
+        food_image: "/images/foods/avakaya-pickle.jpg",
+        unit_price: 249.0,
         quantity: 1,
-        total_price: 249.00,
+        total_price: 249.0,
       },
       {
         id: "oi_1001_2",
         order_id: "ord_1001",
         food_id: "f0000002-0000-0000-0000-000000000002",
         food_name: "Grandmother Special Kandi Podi (Gunpowder)",
-        food_image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=800&auto=format&fit=crop&q=80",
-        unit_price: 180.00,
+        food_image: "/images/foods/kandi-podi.jpg",
+        unit_price: 180.0,
         quantity: 1,
-        total_price: 180.00,
+        total_price: 180.0,
       },
     ],
   },
@@ -443,13 +510,13 @@ export const INITIAL_ORDERS: Order[] = [
       state: "Telangana",
       pincode: "500008",
       latitude: 17.4065,
-      longitude: 78.3970,
+      longitude: 78.397,
     },
     status: "preparing",
-    subtotal: 509.00,
-    delivery_fee: 0.00,
-    discount_amount: 0.00,
-    total_amount: 509.00,
+    subtotal: 509.0,
+    delivery_fee: 0.0,
+    discount_amount: 0.0,
+    total_amount: 509.0,
     payment_method: "razorpay",
     payment_status: "paid",
     razorpay_order_id: "order_mock_1002",
@@ -461,27 +528,27 @@ export const INITIAL_ORDERS: Order[] = [
         order_id: "ord_1002",
         food_id: "f0000006-0000-0000-0000-000000000006",
         food_name: "Atreyapuram Bellam Dry Fruit Pootharekulu",
-        food_image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80",
-        unit_price: 349.00,
+        food_image: "/images/foods/pootharekulu.jpg",
+        unit_price: 349.0,
         quantity: 1,
-        total_price: 349.00,
+        total_price: 349.0,
       },
       {
         id: "oi_1002_2",
         order_id: "ord_1002",
         food_id: "f0000004-0000-0000-0000-000000000004",
-        food_name: "Traditional Crunchy Chekodilu & Murukulu",
-        food_image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80",
-        unit_price: 160.00,
+        food_name: "Traditional Crunchy Murukku & Chekodilu",
+        food_image: "/images/foods/chekodilu-murukulu.jpg",
+        unit_price: 160.0,
         quantity: 1,
-        total_price: 160.00,
+        total_price: 160.0,
       },
     ],
   },
 ];
 
 // ==============================================================================
-// 7. INITIAL DELIVERIES (Real Logistics State with OTP)
+// 7. INITIAL DELIVERIES
 // ==============================================================================
 export const INITIAL_DELIVERIES: Delivery[] = [
   {
@@ -499,7 +566,7 @@ export const INITIAL_DELIVERIES: Delivery[] = [
     drop_address: "Flat 402, Aditya Empress Towers, Shaikpet, Hyderabad",
     drop_pincode: "500008",
     drop_lat: 17.4065,
-    drop_lng: 78.3970,
+    drop_lng: 78.397,
     delivery_otp: "4829",
     otp_verified: true,
     actual_delivery_at: "2026-10-31T10:45:00Z",
@@ -514,11 +581,11 @@ export const INITIAL_DELIVERIES: Delivery[] = [
     pickup_address: "Plot 45, Srinagar Colony, Banjara Hills, Hyderabad",
     pickup_pincode: "500034",
     pickup_lat: 17.4156,
-    pickup_lng: 78.4350,
+    pickup_lng: 78.435,
     drop_address: "Flat 402, Aditya Empress Towers, Shaikpet, Hyderabad",
     drop_pincode: "500008",
     drop_lat: 17.4065,
-    drop_lng: 78.3970,
+    drop_lng: 78.397,
     delivery_otp: "7193",
     otp_verified: false,
     estimated_delivery_at: "2026-11-01T05:45:00Z",
@@ -535,8 +602,8 @@ export const INITIAL_COUPONS: Coupon[] = [
     code: "WELCOME50",
     description: "Flat ₹50 off on your first homemade order above ₹299",
     discount_type: "fixed",
-    discount_value: 50.00,
-    min_order_amount: 299.00,
+    discount_value: 50.0,
+    min_order_amount: 299.0,
     is_active: true,
     times_used: 120,
     created_at: "2026-09-01T00:00:00Z",
@@ -546,9 +613,9 @@ export const INITIAL_COUPONS: Coupon[] = [
     code: "HOMEPLATE10",
     description: "10% off up to ₹100 on all authentic treats above ₹400",
     discount_type: "percentage",
-    discount_value: 10.00,
-    min_order_amount: 400.00,
-    max_discount_amount: 100.00,
+    discount_value: 10.0,
+    min_order_amount: 400.0,
+    max_discount_amount: 100.0,
     is_active: true,
     times_used: 85,
     created_at: "2026-09-01T00:00:00Z",
@@ -558,8 +625,8 @@ export const INITIAL_COUPONS: Coupon[] = [
     code: "FREESHIP",
     description: "Free delivery on homemade food orders above ₹349",
     discount_type: "fixed",
-    discount_value: 40.00,
-    min_order_amount: 349.00,
+    discount_value: 40.0,
+    min_order_amount: 349.0,
     is_active: true,
     times_used: 240,
     created_at: "2026-09-01T00:00:00Z",
@@ -576,7 +643,8 @@ export const INITIAL_REVIEWS: Review[] = [
     food_id: "f0000001-0000-0000-0000-000000000001",
     order_id: "ord_1001",
     rating: 5,
-    comment: "This Avakaya pickle tastes exactly like my grandmother's recipe in Rajahmundry! Crisp mango pieces and pure gingelly oil aroma. Absolutely authentic.",
+    comment:
+      "This Avakaya pickle tastes exactly like my grandmother's recipe in Rajahmundry! Crisp mango pieces and pure gingelly oil aroma. Absolutely authentic.",
     created_at: "2026-10-31T14:20:00Z",
   },
   {
@@ -585,13 +653,14 @@ export const INITIAL_REVIEWS: Review[] = [
     food_id: "f0000002-0000-0000-0000-000000000002",
     order_id: "ord_1001",
     rating: 5,
-    comment: "The Kandi Podi with a spoonful of hot ghee over rice is heavenly. Coarse stone-ground texture, not powdery like commercial brands.",
+    comment:
+      "The Kandi Podi with a spoonful of hot ghee over rice is heavenly. Coarse stone-ground texture, not powdery like commercial brands.",
     created_at: "2026-10-31T14:25:00Z",
   },
 ];
 
 // ==============================================================================
-// 10. INITIAL SELLER BANK DETAILS
+// 10. INITIAL SELLER BANK DETAILS, DOCUMENTS, PAYOUTS, COMPLAINTS, AUDIT LOGS
 // ==============================================================================
 export const INITIAL_SELLER_BANK_DETAILS: SellerBankDetails[] = [
   {
@@ -618,9 +687,6 @@ export const INITIAL_SELLER_BANK_DETAILS: SellerBankDetails[] = [
   },
 ];
 
-// ==============================================================================
-// 11. INITIAL SELLER DOCUMENTS
-// ==============================================================================
 export const INITIAL_SELLER_DOCUMENTS: SellerDocument[] = [
   {
     id: "sdoc-1",
@@ -640,15 +706,12 @@ export const INITIAL_SELLER_DOCUMENTS: SellerDocument[] = [
   },
 ];
 
-// ==============================================================================
-// 12. INITIAL PAYOUTS
-// ==============================================================================
 export const INITIAL_SELLER_PAYOUTS: SellerPayout[] = [
   {
     id: "payout-1",
     seller_id: "11111111-aaaa-1111-aaaa-111111111111",
-    amount: 1450.00,
-    commission_deducted: 240.00,
+    amount: 1450.0,
+    commission_deducted: 240.0,
     status: "completed",
     transaction_id: "TXN_HP_PAY_8921",
     period_start: "2026-10-25T00:00:00Z",
@@ -658,9 +721,6 @@ export const INITIAL_SELLER_PAYOUTS: SellerPayout[] = [
   },
 ];
 
-// ==============================================================================
-// 13. INITIAL COMPLAINTS & REFUNDS
-// ==============================================================================
 export const INITIAL_COMPLAINTS: Complaint[] = [
   {
     id: "comp-1",
@@ -678,9 +738,6 @@ export const INITIAL_COMPLAINTS: Complaint[] = [
 
 export const INITIAL_REFUNDS: Refund[] = [];
 
-// ==============================================================================
-// 14. INITIAL ADMIN AUDIT LOGS
-// ==============================================================================
 export const INITIAL_AUDIT_LOGS: AdminAuditLog[] = [
   {
     id: "audit-1",

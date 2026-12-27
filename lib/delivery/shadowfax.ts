@@ -1,5 +1,5 @@
 // ==============================================================================
-// HOME PLATE - Official Shadowfax Hyperlocal Logistics Provider Client
+// HOMEPLATE - Official Shadowfax Hyperlocal Logistics Provider Client
 // Production-ready integration for Shadowfax On-Demand Deliveries
 // ==============================================================================
 

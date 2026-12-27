@@ -78,9 +78,9 @@ export default function AdminSellersPage() {
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                         seller.status === "approved"
-                          ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                          ? "bg-[#EEF2E8]0/20 text-emerald-400 border border-[#95815A]/30"
                           : seller.status === "pending"
-                          ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                          ? "bg-[#FFE5B8]/650/20 text-amber-300 border border-amber-500/30"
                           : "bg-rose-500/20 text-rose-300 border border-rose-500/30"
                       }`}
                     >
@@ -115,7 +115,7 @@ export default function AdminSellersPage() {
                 {seller.status !== "approved" && (
                   <button
                     onClick={() => handleStatusChange(seller.id, "approved")}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm"
+                    className="px-4 py-2 rounded-xl bg-[#95815A] hover:bg-[#EEF2E8]0 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm"
                   >
                     <Check className="w-4 h-4" />
                     <span>Approve Kitchen</span>

@@ -13,7 +13,7 @@ export const Badge: React.FC<BadgeProps> = ({
   children,
   ...props
 }) => {
-  const baseStyles = "inline-flex items-center font-medium rounded-full";
+  const baseStyles = "inline-flex items-center font-poppins font-medium rounded-full";
 
   const sizeStyles = {
     sm: "px-2 py-0.5 text-[11px]",
@@ -21,12 +21,12 @@ export const Badge: React.FC<BadgeProps> = ({
   };
 
   const variantStyles = {
-    default: "bg-gray-100 text-gray-800",
-    success: "bg-emerald-50 text-emerald-700 border border-emerald-200/60",
-    warning: "bg-amber-50 text-amber-800 border border-amber-200/60",
-    danger: "bg-rose-50 text-rose-700 border border-rose-200/60",
-    info: "bg-sky-50 text-sky-700 border border-sky-200/60",
-    outline: "border border-gray-300 text-gray-700",
+    default: "bg-[#F7D9A8] text-[#5D4B32] border border-[#E4C99D]",
+    success: "bg-[#EEF2E8] text-[#4C603F] border border-[#C6D2B8]",
+    warning: "bg-[#FFE5B8] text-[#7A5B2A] border border-[#DFC086]",
+    danger: "bg-[#F9E7E0] text-[#8E4A31] border border-[#DFBFB2]",
+    info: "bg-[#F4ECDC] text-[#5D4B32] border border-[#D9C4A2]",
+    outline: "border border-[#CBB28A] text-[#5D4B32] bg-[#FFF8EC]",
   };
 
   return (

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import { store } from "@/lib/data/store";
@@ -93,25 +93,25 @@ export default function AdminComplaintsPage() {
   return (
     <div className="p-6 sm:p-10 max-w-7xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-extrabold text-gray-950 flex items-center gap-2">
-          <AlertCircle className="w-6 h-6 text-orange-600" />
+        <h1 className="text-2xl font-extrabold text-[#453621] flex items-center gap-2">
+          <AlertCircle className="w-6 h-6 text-[#95815A]" />
           <span>Disputes & Customer Support Desk</span>
         </h1>
-        <p className="text-xs text-[#7c5946] mt-1">
+        <p className="text-xs text-[#7D6A4E] mt-1">
           Review customer food quality, damaged packaging, or delivery complaints with full audit logging.
         </p>
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-2 border-b border-gray-200 pb-3">
+      <div className="flex items-center gap-2 border-b border-[#CBB28A] pb-3">
         {["all", "open", "under_investigation", "approved_refund", "resolved", "rejected"].map((st) => (
           <button
             key={st}
             onClick={() => setFilterStatus(st)}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize transition ${
               filterStatus === st
-                ? "bg-orange-600 text-white shadow-xs"
-                : "text-gray-600 hover:bg-gray-100"
+                ? "bg-[#95815A] text-white shadow-xs"
+                : "text-[#6E5A3E] hover:bg-[#F7D9A8]/65"
             }`}
           >
             {st.replace(/_/g, " ")}
@@ -120,10 +120,10 @@ export default function AdminComplaintsPage() {
       </div>
 
       {/* Complaints List */}
-      <div className="bg-white rounded-3xl border border-orange-100 shadow-sm overflow-hidden">
-        <div className="divide-y divide-gray-100">
+      <div className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] shadow-sm overflow-hidden">
+        <div className="divide-y divide-[#E4C99D]/70">
           {filtered.length === 0 ? (
-            <div className="p-12 text-center text-xs text-gray-400">
+            <div className="p-12 text-center text-xs text-[#95815A]">
               No disputes found in this category.
             </div>
           ) : (
@@ -131,24 +131,24 @@ export default function AdminComplaintsPage() {
               <div key={comp.id} className="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="space-y-1.5 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-gray-900">{comp.ticket_number}</span>
-                    <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">
+                    <span className="text-xs font-bold text-[#453621]">{comp.ticket_number}</span>
+                    <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-[#F7D9A8] text-[#5D4B32]">
                       {comp.category.replace(/_/g, " ")}
                     </span>
                     <span
                       className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full ${
                         comp.status === "resolved"
-                          ? "bg-emerald-100 text-emerald-800"
+                          ? "bg-[#E3EBD8] text-[#4C603F]"
                           : comp.status === "approved_refund"
                           ? "bg-purple-100 text-purple-800"
-                          : "bg-amber-100 text-amber-800"
+                          : "bg-[#F7D9A8] text-amber-800"
                       }`}
                     >
                       {comp.status.replace(/_/g, " ")}
                     </span>
                   </div>
-                  <p className="text-xs text-gray-700 leading-relaxed max-w-2xl">{comp.description}</p>
-                  <div className="flex items-center gap-4 text-[11px] text-gray-400">
+                  <p className="text-xs text-[#5D4B32] leading-relaxed max-w-2xl">{comp.description}</p>
+                  <div className="flex items-center gap-4 text-[11px] text-[#95815A]">
                     <span>Order: #{comp.order?.order_number || comp.order_id}</span>
                     {comp.seller && <span>Kitchen: {comp.seller.kitchen_name}</span>}
                     <span>Reported: {new Date(comp.created_at).toLocaleDateString()}</span>
@@ -160,7 +160,7 @@ export default function AdminComplaintsPage() {
                     setSelectedComplaint(comp);
                     setResolutionNotes(comp.resolution_notes || "");
                   }}
-                  className="px-4 py-2 rounded-xl border border-orange-200 text-orange-700 hover:bg-orange-50 font-bold text-xs transition shrink-0"
+                  className="px-4 py-2 rounded-xl border border-[#CBB28A] text-[#5D4B32] hover:bg-[#F7D9A8]/70 font-bold text-xs transition shrink-0"
                 >
                   Inspect & Resolve
                 </button>
@@ -173,37 +173,37 @@ export default function AdminComplaintsPage() {
       {/* Resolution Modal */}
       {selectedComplaint && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-5 shadow-2xl animate-in fade-in">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div className="bg-[#FFF8EC] rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-5 shadow-2xl animate-in fade-in">
+            <div className="flex items-center justify-between border-b border-[#E4C99D] pb-3">
               <div>
-                <h3 className="text-base font-bold text-gray-950">
+                <h3 className="text-base font-bold text-[#453621]">
                   Resolve Dispute {selectedComplaint.ticket_number}
                 </h3>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-[#7D6A4E]">
                   Category: {selectedComplaint.category.replace(/_/g, " ")}
                 </p>
               </div>
               <button
                 onClick={() => setSelectedComplaint(null)}
-                className="text-gray-400 hover:text-gray-600 text-sm font-bold"
+                className="text-[#95815A] hover:text-[#6E5A3E] text-sm font-bold"
               >
                 ✕
               </button>
             </div>
 
-            <div className="p-3.5 bg-orange-50/70 rounded-2xl border border-orange-100 text-xs text-gray-700">
-              <strong className="block text-gray-900 mb-1">Complainant Statement:</strong>
+            <div className="p-3.5 bg-[#F7D9A8]/70/70 rounded-2xl border border-[#E4C99D] text-xs text-[#5D4B32]">
+              <strong className="block text-[#453621] mb-1">Complainant Statement:</strong>
               {selectedComplaint.description}
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-gray-800">Resolution / Audit Notes:</label>
+              <label className="text-xs font-bold text-[#5D4B32]">Resolution / Audit Notes:</label>
               <textarea
                 rows={3}
                 value={resolutionNotes}
                 onChange={(e) => setResolutionNotes(e.target.value)}
                 placeholder="Enter actions taken, investigation findings, or reason..."
-                className="w-full text-xs p-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-orange-500"
+                className="w-full text-xs p-3 rounded-xl border border-[#CBB28A] bg-[#FFE5B8]/40 focus:bg-[#FFF8EC] focus:outline-none focus:border-[#95815A]"
               />
             </div>
 
@@ -220,7 +220,7 @@ export default function AdminComplaintsPage() {
                 type="button"
                 disabled={isProcessing}
                 onClick={() => handleUpdateStatus("resolved")}
-                className="p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center transition"
+                className="p-2.5 rounded-xl bg-[#95815A] hover:bg-[#7A6947] text-white font-bold text-xs text-center transition"
               >
                 Resolve
               </button>
@@ -228,7 +228,7 @@ export default function AdminComplaintsPage() {
                 type="button"
                 disabled={isProcessing}
                 onClick={() => handleUpdateStatus("rejected")}
-                className="p-2.5 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold text-xs text-center transition"
+                className="p-2.5 rounded-xl bg-gray-200 hover:bg-gray-300 text-[#5D4B32] font-bold text-xs text-center transition"
               >
                 Reject
               </button>

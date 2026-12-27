@@ -40,7 +40,7 @@ export async function POST(req: Request) {
 
     const pickupAddress = seller
       ? `${seller.address}, ${seller.city}, ${seller.state} - ${seller.pincode}`
-      : "Home Plate Kitchen Hub, Madhapur, Hyderabad, Telangana - 500081";
+      : "HomePlate Kitchen Hub, Madhapur, Hyderabad, Telangana - 500081";
 
     const pickupPincode = seller?.pincode || "500081";
     const pickupLat = seller?.latitude || 17.4483;
@@ -57,7 +57,7 @@ export async function POST(req: Request) {
       order_id: order.id,
       order_number: order.order_number,
       pickup: {
-        name: seller?.kitchen_name || "Home Plate Kitchen",
+        name: seller?.kitchen_name || "HomePlate Kitchen",
         phone: seller?.phone || "+919876511001",
         address: pickupAddress,
         city: seller?.city || "Hyderabad",

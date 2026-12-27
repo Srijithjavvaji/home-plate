@@ -93,18 +93,18 @@ export default function SellerOrdersPage() {
   };
 
   return (
-    <div className="py-8 bg-[#fffdfa] min-h-screen">
+    <div className="py-8 bg-[#FFE5B8] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-700 bg-orange-100/80 px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#5D4B32] bg-[#F7D9A8] px-2.5 py-0.5 rounded-full">
               Kitchen Operations
             </span>
           </div>
-          <h1 className="text-2xl font-extrabold text-[#26140e] mt-1">
+          <h1 className="text-2xl font-extrabold text-[#453621] mt-1">
             Kitchen Live Orders & Handshakes
           </h1>
-          <p className="text-xs text-stone-500 mt-0.5">
+          <p className="text-xs text-[#7D6A4E] mt-0.5">
             Accept incoming Hyderabad orders, advance cooking batches, and hand off packed homemade goods to courier partners.
           </p>
         </div>
@@ -117,13 +117,13 @@ export default function SellerOrdersPage() {
             return (
               <div
                 key={order.id}
-                className="bg-white rounded-3xl border border-orange-100 p-6 sm:p-8 shadow-sm space-y-6"
+                className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] p-6 sm:p-8 shadow-sm space-y-6"
               >
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-orange-100 gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E4C99D] gap-3">
                   <div>
                     <div className="flex items-center gap-3 flex-wrap">
-                      <span className="text-base font-extrabold text-[#26140e]">
+                      <span className="text-base font-extrabold text-[#453621]">
                         {order.order_number}
                       </span>
                       <span
@@ -132,28 +132,28 @@ export default function SellerOrdersPage() {
                         {statusInfo.label}
                       </span>
                       {order.delivery && (
-                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-800 border border-orange-200 flex items-center gap-1">
-                          <ShieldCheck className="w-3 h-3 text-orange-600" />
+                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F7D9A8]/70 text-[#5D4B32] border border-[#CBB28A] flex items-center gap-1">
+                          <ShieldCheck className="w-3 h-3 text-[#95815A]" />
                           <span>{order.delivery.provider.toUpperCase()}: {order.delivery.status.replace(/_/g, " ")}</span>
                         </span>
                       )}
                       {order.delivery_slot && (
-                        <span className="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 capitalize">
+                        <span className="text-[10px] font-bold text-amber-800 bg-[#FFE5B8]/65 px-2 py-0.5 rounded-full border border-[#DFC086] capitalize">
                           Slot: {order.delivery_slot.replace(/_/g, " ")}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-stone-400 mt-1">
+                    <p className="text-xs text-[#95815A] mt-1">
                       Received on {formatDate(order.created_at)}
                     </p>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <div className="text-left sm:text-right">
-                      <p className="text-lg font-black text-orange-600">
+                      <p className="text-lg font-black text-[#95815A]">
                         {formatPrice(order.total_amount)}
                       </p>
-                      <span className="text-[11px] text-stone-500 uppercase font-semibold">
+                      <span className="text-[11px] text-[#7D6A4E] uppercase font-semibold">
                         {order.payment_method === "razorpay" ? "Razorpay Paid" : "Cash on Delivery"}
                       </span>
                     </div>
@@ -164,23 +164,23 @@ export default function SellerOrdersPage() {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                   {/* Items */}
                   <div className="md:col-span-7 space-y-3">
-                    <h3 className="text-xs font-bold text-stone-900 uppercase tracking-wider">
+                    <h3 className="text-xs font-bold text-[#453621] uppercase tracking-wider">
                       Ordered Homemade Goods
                     </h3>
-                    <div className="divide-y divide-orange-50 rounded-2xl bg-orange-50/40 p-4 border border-orange-100">
+                    <div className="divide-y divide-orange-50 rounded-2xl bg-[#F7D9A8]/40 p-4 border border-[#E4C99D]">
                       {order.items?.map((it) => (
                         <div key={it.id} className="py-2 flex justify-between text-xs font-medium">
-                          <span className="text-stone-900 font-bold">
+                          <span className="text-[#453621] font-bold">
                             {it.quantity}x {it.food_name}
                           </span>
-                          <span className="text-stone-700">
+                          <span className="text-[#5D4B32]">
                             {formatPrice(it.total_price)}
                           </span>
                         </div>
                       ))}
                     </div>
                     {order.notes && (
-                      <p className="text-xs text-amber-900 bg-amber-50 p-2.5 rounded-xl border border-amber-200">
+                      <p className="text-xs text-amber-900 bg-[#FFE5B8]/65 p-2.5 rounded-xl border border-[#DFC086]">
                         <strong>Customer Note:</strong> {order.notes}
                       </p>
                     )}
@@ -188,19 +188,19 @@ export default function SellerOrdersPage() {
 
                   {/* Customer & Address */}
                   <div className="md:col-span-5 space-y-3">
-                    <h3 className="text-xs font-bold text-stone-900 uppercase tracking-wider">
+                    <h3 className="text-xs font-bold text-[#453621] uppercase tracking-wider">
                       Customer & Drop Location
                     </h3>
-                    <div className="p-4 rounded-2xl bg-orange-50/40 border border-orange-100 text-xs text-stone-600 space-y-1.5">
-                      <p className="font-bold text-stone-900 text-sm">
+                    <div className="p-4 rounded-2xl bg-[#F7D9A8]/40 border border-[#E4C99D] text-xs text-[#6E5A3E] space-y-1.5">
+                      <p className="font-bold text-[#453621] text-sm">
                         {order.delivery_address?.name || "Customer"}
                       </p>
-                      <div className="flex items-center gap-1.5 text-stone-700">
-                        <Phone className="w-3.5 h-3.5 text-orange-600" />
+                      <div className="flex items-center gap-1.5 text-[#5D4B32]">
+                        <Phone className="w-3.5 h-3.5 text-[#95815A]" />
                         <span>{order.delivery_address?.phone}</span>
                       </div>
-                      <div className="flex items-start gap-1.5 text-stone-500 pt-1">
-                        <MapPin className="w-3.5 h-3.5 text-orange-600 shrink-0 mt-0.5" />
+                      <div className="flex items-start gap-1.5 text-[#7D6A4E] pt-1">
+                        <MapPin className="w-3.5 h-3.5 text-[#95815A] shrink-0 mt-0.5" />
                         <span>
                           {order.delivery_address?.address_line1}, {order.delivery_address?.city} ({order.delivery_address?.pincode})
                         </span>
@@ -210,9 +210,9 @@ export default function SellerOrdersPage() {
                 </div>
 
                 {/* Kitchen Status Actions */}
-                <div className="pt-4 border-t border-orange-100 flex flex-wrap items-center justify-between gap-4">
+                <div className="pt-4 border-t border-[#E4C99D] flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-stone-700">
+                    <span className="text-xs font-bold text-[#5D4B32]">
                       Kitchen Workflow Transition:
                     </span>
                     <select
@@ -220,7 +220,7 @@ export default function SellerOrdersPage() {
                       onChange={(e) =>
                         handleUpdateStatus(order.id, e.target.value as OrderStatus)
                       }
-                      className="text-xs font-semibold px-3 py-1.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-orange-500"
+                      className="text-xs font-semibold px-3 py-1.5 rounded-xl border border-stone-200 bg-[#FFF8EC] focus:outline-none focus:border-[#95815A]"
                     >
                       <option value="confirmed">Confirmed</option>
                       <option value="preparing">Crafting in Kitchen</option>
@@ -233,7 +233,7 @@ export default function SellerOrdersPage() {
                     {order.status === "confirmed" && (
                       <button
                         onClick={() => handleUpdateStatus(order.id, "preparing")}
-                        className="px-4 py-2 rounded-xl bg-orange-600 text-white font-bold text-xs hover:bg-orange-700 transition flex items-center gap-1.5 shadow-sm shadow-orange-600/20"
+                        className="px-4 py-2 rounded-xl bg-[#95815A] text-white font-bold text-xs hover:bg-[#7A6947] transition flex items-center gap-1.5 shadow-sm shadow-orange-600/20"
                       >
                         <ChefHat className="w-3.5 h-3.5" />
                         <span>Start Preparing Batch</span>
@@ -244,7 +244,7 @@ export default function SellerOrdersPage() {
                       <button
                         onClick={() => handleMarkReadyForPickup(order.id)}
                         disabled={isDispatching}
-                        className="px-4 py-2 rounded-xl bg-orange-600 text-white font-bold text-xs hover:bg-orange-700 transition flex items-center gap-1.5 shadow-sm shadow-orange-600/20 disabled:opacity-50"
+                        className="px-4 py-2 rounded-xl bg-[#95815A] text-white font-bold text-xs hover:bg-[#7A6947] transition flex items-center gap-1.5 shadow-sm shadow-orange-600/20 disabled:opacity-50"
                       >
                         {isDispatching ? (
                           <>
@@ -261,13 +261,13 @@ export default function SellerOrdersPage() {
                     )}
 
                     {order.status === "ready_for_pickup" && (
-                      <div className="flex items-center gap-2 bg-amber-50 text-amber-900 border border-amber-200 px-3.5 py-1.5 rounded-xl text-xs">
-                        <Bike className="w-4 h-4 text-orange-600 animate-pulse shrink-0" />
+                      <div className="flex items-center gap-2 bg-[#FFE5B8]/65 text-amber-900 border border-[#DFC086] px-3.5 py-1.5 rounded-xl text-xs">
+                        <Bike className="w-4 h-4 text-[#95815A] animate-pulse shrink-0" />
                         <span>
                           <strong>Courier Dispatched:</strong> Awaiting rider arrival at your kitchen.
                         </span>
                         {order.delivery?.tracking_id && (
-                          <span className="font-mono text-[10px] bg-white px-2 py-0.5 rounded border border-amber-200 font-bold">
+                          <span className="font-mono text-[10px] bg-[#FFF8EC] px-2 py-0.5 rounded border border-[#DFC086] font-bold">
                             {order.delivery.tracking_id}
                           </span>
                         )}
@@ -275,8 +275,8 @@ export default function SellerOrdersPage() {
                     )}
 
                     {order.status === "out_for_delivery" && (
-                      <div className="flex items-center gap-2 bg-orange-50 text-orange-900 border border-orange-200 px-3.5 py-1.5 rounded-xl text-xs">
-                        <Bike className="w-4 h-4 text-orange-600 shrink-0" />
+                      <div className="flex items-center gap-2 bg-[#F7D9A8]/70 text-[#453621] border border-[#CBB28A] px-3.5 py-1.5 rounded-xl text-xs">
+                        <Bike className="w-4 h-4 text-[#95815A] shrink-0" />
                         <span>
                           <strong>Out for Delivery:</strong> Courier is en route to customer doorstep.
                         </span>
@@ -284,8 +284,8 @@ export default function SellerOrdersPage() {
                     )}
 
                     {order.status === "delivered" && (
-                      <div className="flex items-center gap-2 bg-emerald-50 text-emerald-900 border border-emerald-200 px-3.5 py-1.5 rounded-xl text-xs">
-                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <div className="flex items-center gap-2 bg-[#EEF2E8] text-[#453621] border border-[#C6D2B8] px-3.5 py-1.5 rounded-xl text-xs">
+                        <Check className="w-4 h-4 text-[#5C6E4D] shrink-0" />
                         <span>
                           <strong>Delivered:</strong> Handshake OTP verified at doorstep.
                         </span>

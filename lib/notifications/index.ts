@@ -1,5 +1,5 @@
 // ==============================================================================
-// HOME PLATE - Unified Notifications Service
+// HOMEPLATE - Unified Notifications Service
 // Handles milestone alerts for customers, sellers, and administrators
 // ==============================================================================
 

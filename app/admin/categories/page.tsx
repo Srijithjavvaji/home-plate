@@ -39,7 +39,7 @@ export default function AdminCategoriesPage() {
         description: description.trim() || "Authentic homemade selections",
         image_url:
           imageUrl.trim() ||
-          "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&auto=format&fit=crop&q=80",
+          "/images/categories/traditional-snacks.jpg",
         is_active: true,
       });
 
@@ -48,7 +48,7 @@ export default function AdminCategoriesPage() {
       setName("");
       setDescription("");
       setImageUrl("");
-      success("Category Created", `${created.name} is now available on Home Plate.`);
+      success("Category Created", `${created.name} is now available on HomePlate.`);
     } catch {
       toastError("Failed to add category");
     }
@@ -137,7 +137,7 @@ export default function AdminCategoriesPage() {
               placeholder="e.g. Regional Specialities / Podis / Snacks"
             />
             <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-semibold text-[#5D4B32] uppercase tracking-wider mb-1">
                 Description
               </label>
               <textarea
@@ -145,7 +145,7 @@ export default function AdminCategoriesPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="What kinds of homestyle food belong here?"
-                className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:outline-none focus:border-purple-500"
+                className="w-full text-xs p-3 rounded-xl border border-[#CBB28A] focus:outline-none focus:border-purple-500"
               />
             </div>
             <Input

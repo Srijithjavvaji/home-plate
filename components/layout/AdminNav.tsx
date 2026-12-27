@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -37,23 +37,23 @@ export const AdminNav: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[#271b15] text-white border-b border-orange-950">
+    <div className="bg-[#453621] text-[#FFF8EC] border-b border-[#95815A]/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col py-4 gap-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <Link
               href="/"
-              className="text-xs text-orange-200/70 hover:text-orange-400 flex items-center gap-1 transition"
+              className="text-xs text-[#F7D9A8]/85 hover:text-[#FFF8EC] flex items-center gap-1 transition"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Return to Home Plate Marketplace</span>
+              <span>Return to HomePlate Marketplace</span>
             </Link>
 
             <div className="flex items-center gap-2">
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-[#95815A]/40 text-[#FFE5B8] border border-[#CBB28A]/40">
                 Governance Portal
               </span>
-              <span className="text-xs text-orange-200/80">Hyderabad Metro</span>
+              <span className="text-xs text-[#F7D9A8]/80">Hyderabad Metro</span>
             </div>
           </div>
 
@@ -66,10 +66,10 @@ export const AdminNav: React.FC = () => {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors",
+                    "flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-poppins font-medium whitespace-nowrap transition-colors",
                     isActive
-                      ? "bg-orange-600 text-white shadow-sm"
-                      : "text-amber-100/70 hover:text-white hover:bg-white/10"
+                      ? "bg-[#95815A] text-[#FFF8EC] shadow-sm"
+                      : "text-[#F7D9A8]/80 hover:text-[#FFF8EC] hover:bg-white/10"
                   )}
                 >
                   <Icon className="w-3.5 h-3.5" />

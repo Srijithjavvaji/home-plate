@@ -61,7 +61,7 @@ export const DEFAULT_USERS: Record<string, Profile> = {
   admin: {
     id: "a0000000-0000-0000-0000-000000000001",
     email: "admin@homeplate.app",
-    full_name: "Home Plate Administrator",
+    full_name: "HomePlate Administrator",
     phone: "+91 98765 00001",
     role: "admin",
     avatar_url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200",
@@ -313,7 +313,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         ...DEFAULT_USERS.customer,
         id: "u_" + cleanPhone,
         phone: "+91 " + cleanPhone.slice(-10),
-        full_name: "Home Plate Customer",
+        full_name: "HomePlate Customer",
         role: "customer",
       };
     }

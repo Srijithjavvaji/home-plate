@@ -108,9 +108,7 @@ export default function SellerFoodsPage() {
     setPrepDate(today);
     setPackDate(today);
     setPreparationType("batch_packed");
-    setImageUrl(
-      "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=800&auto=format&fit=crop&q=80"
-    );
+    setImageUrl("/images/foods/avakaya-pickle.jpg");
     setIsModalOpen(true);
   };
 
@@ -189,7 +187,7 @@ export default function SellerFoodsPage() {
           ...payload,
           is_featured: false,
         });
-        success("Product Added to Home Plate", `${name} is now listed for Hyderabad customers.`);
+        success("Product Added to HomePlate", `${name} is now listed for Hyderabad customers.`);
       }
 
       setIsModalOpen(false);
@@ -220,29 +218,29 @@ export default function SellerFoodsPage() {
   };
 
   return (
-    <div className="py-8 bg-[#fffdfa] min-h-screen">
+    <div className="py-8 bg-[#FFE5B8] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-orange-100 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#E4C99D] gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-orange-700 bg-orange-100/80 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#5D4B32] bg-[#F7D9A8] px-2.5 py-0.5 rounded-full">
                 Hyderabad Kitchen Catalog
               </span>
-              <span className="text-xs font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+              <span className="text-xs font-medium text-amber-700 bg-[#FFE5B8]/65 px-2 py-0.5 rounded-full border border-[#DFC086]">
                 FSSAI Compliant Batching
               </span>
             </div>
-            <h1 className="text-2xl font-extrabold text-[#26140e] mt-1">
+            <h1 className="text-2xl font-extrabold text-[#453621] mt-1">
               Homemade Food & Packaged Batches
             </h1>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <p className="text-xs text-[#7D6A4E] mt-0.5">
               Manage traditional homemade snacks, sweets, pickles, podis, healthy snacks, and regional specialities.
             </p>
           </div>
 
           <Button
             onClick={openAddModal}
-            className="bg-orange-600 hover:bg-orange-700 text-white font-bold shadow-md shadow-orange-600/20"
+            className="bg-[#95815A] hover:bg-[#7A6947] text-white font-bold shadow-md shadow-orange-600/20"
             leftIcon={<Plus className="w-4 h-4" />}
           >
             Add New Product
@@ -250,11 +248,11 @@ export default function SellerFoodsPage() {
         </div>
 
         {/* Menu Items Table */}
-        <div className="mt-8 bg-white rounded-3xl border border-orange-100 shadow-sm overflow-hidden">
+        <div className="mt-8 bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-orange-100 text-stone-500 uppercase font-semibold bg-orange-50/40">
+                <tr className="border-b border-[#E4C99D] text-[#7D6A4E] uppercase font-semibold bg-[#F7D9A8]/40">
                   <th className="py-3.5 px-6">Product & Story</th>
                   <th className="py-3.5 px-4">Category</th>
                   <th className="py-3.5 px-4">Portion / Weight</th>
@@ -264,13 +262,13 @@ export default function SellerFoodsPage() {
                   <th className="py-3.5 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-orange-50/80 font-medium text-stone-700">
+              <tbody className="divide-y divide-orange-50/80 font-medium text-[#5D4B32]">
                 {foods.map((food) => (
-                  <tr key={food.id} className="hover:bg-orange-50/30 transition">
+                  <tr key={food.id} className="hover:bg-[#F7D9A8]/70/30 transition">
                     {/* Dish Name & Image */}
                     <td className="py-4 px-6">
                       <div className="flex items-center gap-3">
-                        <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-orange-100 shrink-0 border border-orange-200">
+                        <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-[#F7D9A8] shrink-0 border border-[#CBB28A]">
                           <Image
                             src={food.image_url}
                             alt={food.name}
@@ -281,11 +279,11 @@ export default function SellerFoodsPage() {
                         <div>
                           <div className="flex items-center gap-1.5">
                             <VegBadge isVeg={food.is_veg} size="sm" />
-                            <span className="font-bold text-stone-900 text-sm">
+                            <span className="font-bold text-[#453621] text-sm">
                               {food.name}
                             </span>
                           </div>
-                          <p className="text-stone-400 text-[11px] mt-0.5 line-clamp-1 max-w-xs">
+                          <p className="text-[#95815A] text-[11px] mt-0.5 line-clamp-1 max-w-xs">
                             {food.description}
                           </p>
                         </div>
@@ -293,17 +291,17 @@ export default function SellerFoodsPage() {
                     </td>
 
                     {/* Category */}
-                    <td className="py-4 px-4 text-stone-600 font-medium">
-                      <span className="bg-stone-100 text-stone-700 px-2 py-0.5 rounded-md font-semibold text-[11px]">
+                    <td className="py-4 px-4 text-[#6E5A3E] font-medium">
+                      <span className="bg-[#F7D9A8]/65 text-[#5D4B32] px-2 py-0.5 rounded-md font-semibold text-[11px]">
                         {food.category?.name || "Homemade"}
                       </span>
                     </td>
 
                     {/* Weight & Prep Type */}
-                    <td className="py-4 px-4 text-stone-600">
+                    <td className="py-4 px-4 text-[#6E5A3E]">
                       <div className="flex flex-col gap-0.5">
-                        <span className="font-bold text-stone-900 inline-flex items-center gap-1">
-                          <Scale className="w-3 h-3 text-orange-600" />
+                        <span className="font-bold text-[#453621] inline-flex items-center gap-1">
+                          <Scale className="w-3 h-3 text-[#95815A]" />
                           {food.net_weight || food.serving_info || "500g"}
                         </span>
                         <span className="text-[10px] text-amber-700 font-medium capitalize">
@@ -313,11 +311,11 @@ export default function SellerFoodsPage() {
                     </td>
 
                     {/* Price */}
-                    <td className="py-4 px-4 font-bold text-stone-900">
+                    <td className="py-4 px-4 font-bold text-[#453621]">
                       <div>
-                        <span className="text-orange-700">{formatPrice(food.price)}</span>
+                        <span className="text-[#5D4B32]">{formatPrice(food.price)}</span>
                         {food.original_price && food.original_price > food.price && (
-                          <span className="block text-[10px] text-stone-400 line-through">
+                          <span className="block text-[10px] text-[#95815A] line-through">
                             {formatPrice(food.original_price)}
                           </span>
                         )}
@@ -325,14 +323,14 @@ export default function SellerFoodsPage() {
                     </td>
 
                     {/* Batch & Shelf Life */}
-                    <td className="py-4 px-4 text-stone-600">
+                    <td className="py-4 px-4 text-[#6E5A3E]">
                       <div className="flex flex-col gap-0.5">
-                        <span className="text-[11px] font-semibold text-stone-800 flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-stone-400" />
+                        <span className="text-[11px] font-semibold text-[#5D4B32] flex items-center gap-1">
+                          <Clock className="w-3 h-3 text-[#95815A]" />
                           {food.shelf_life_days ? `${food.shelf_life_days} days` : "Fresh"}
                         </span>
                         {food.best_before_date && (
-                          <span className="text-[10px] text-stone-400">
+                          <span className="text-[10px] text-[#95815A]">
                             BB: {food.best_before_date}
                           </span>
                         )}
@@ -345,7 +343,7 @@ export default function SellerFoodsPage() {
                         onClick={() => handleToggleAvailability(food)}
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold transition ${
                           food.is_available
-                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                            ? "bg-[#EEF2E8] text-[#4C603F] border border-[#C6D2B8]"
                             : "bg-rose-50 text-rose-700 border border-rose-200"
                         }`}
                       >
@@ -368,14 +366,14 @@ export default function SellerFoodsPage() {
                       <div className="inline-flex items-center gap-2">
                         <button
                           onClick={() => openEditModal(food)}
-                          className="p-1.5 rounded-lg text-stone-400 hover:text-orange-600 hover:bg-orange-50 transition"
+                          className="p-1.5 rounded-lg text-[#95815A] hover:text-[#95815A] hover:bg-[#F7D9A8]/70 transition"
                           title="Edit Product"
                         >
                           <Edit2 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDelete(food.id, food.name)}
-                          className="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition"
+                          className="p-1.5 rounded-lg text-[#95815A] hover:text-rose-600 hover:bg-rose-50 transition"
                           title="Delete Product"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -407,7 +405,7 @@ export default function SellerFoodsPage() {
             />
 
             <div>
-              <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-semibold text-[#5D4B32] uppercase tracking-wider mb-1">
                 Heritage Story & Preparation Process
               </label>
               <textarea
@@ -416,7 +414,7 @@ export default function SellerFoodsPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe your family recipe, raw spices used, sundrying process, cold-pressed oils, etc."
-                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#95815A] focus:ring-1 focus:ring-orange-500"
               />
             </div>
 
@@ -437,13 +435,13 @@ export default function SellerFoodsPage() {
                 placeholder="299"
               />
               <div>
-                <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-semibold text-[#5D4B32] uppercase tracking-wider mb-1">
                   Category
                 </label>
                 <select
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value)}
-                  className="w-full text-xs p-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-orange-500"
+                  className="w-full text-xs p-2.5 rounded-xl border border-stone-200 bg-[#FFF8EC] focus:outline-none focus:border-[#95815A]"
                 >
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -455,9 +453,9 @@ export default function SellerFoodsPage() {
             </div>
 
             {/* Food Compliance & Labeling Section */}
-            <div className="p-4 rounded-2xl bg-orange-50/50 border border-orange-200 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-orange-900 uppercase tracking-wider">
-                <ShieldCheck className="w-4 h-4 text-orange-600" />
+            <div className="p-4 rounded-2xl bg-[#F7D9A8]/50 border border-[#CBB28A] space-y-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#453621] uppercase tracking-wider">
+                <ShieldCheck className="w-4 h-4 text-[#95815A]" />
                 <span>FSSAI Mandatory Packaging & Shelf Life</span>
               </div>
 
@@ -478,13 +476,13 @@ export default function SellerFoodsPage() {
                   placeholder="e.g. 90"
                 />
                 <div>
-                  <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-semibold text-[#5D4B32] uppercase tracking-wider mb-1">
                     Preparation Type
                   </label>
                   <select
                     value={preparationType}
                     onChange={(e) => setPreparationType(e.target.value as any)}
-                    className="w-full text-xs p-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:border-orange-500"
+                    className="w-full text-xs p-2.5 rounded-xl border border-stone-200 bg-[#FFF8EC] focus:outline-none focus:border-[#95815A]"
                   >
                     <option value="batch_packed">Small Batch Packed</option>
                     <option value="freshly_prepared">Freshly Prepared</option>
@@ -539,27 +537,27 @@ export default function SellerFoodsPage() {
                 placeholder="e.g. Glass Jar with Seal / Vacuum Pouch"
               />
               <div>
-                <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-semibold text-[#5D4B32] uppercase tracking-wider mb-1">
                   Dietary Classification
                 </label>
                 <div className="flex gap-4 pt-2">
-                  <label className="flex items-center gap-1.5 text-xs cursor-pointer font-medium text-stone-800">
+                  <label className="flex items-center gap-1.5 text-xs cursor-pointer font-medium text-[#5D4B32]">
                     <input
                       type="radio"
                       name="dietary"
                       checked={isVeg}
                       onChange={() => setIsVeg(true)}
-                      className="text-orange-600 focus:ring-orange-500"
+                      className="text-[#95815A] focus:ring-orange-500"
                     />
                     <span>100% Vegetarian</span>
                   </label>
-                  <label className="flex items-center gap-1.5 text-xs cursor-pointer font-medium text-stone-800">
+                  <label className="flex items-center gap-1.5 text-xs cursor-pointer font-medium text-[#5D4B32]">
                     <input
                       type="radio"
                       name="dietary"
                       checked={!isVeg}
                       onChange={() => setIsVeg(false)}
-                      className="text-orange-600 focus:ring-orange-500"
+                      className="text-[#95815A] focus:ring-orange-500"
                     />
                     <span>Non-Vegetarian</span>
                   </label>
@@ -576,9 +574,9 @@ export default function SellerFoodsPage() {
 
             <Button
               type="submit"
-              className="w-full py-3.5 mt-4 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-2xl shadow-md shadow-orange-600/30 text-sm"
+              className="w-full py-3.5 mt-4 bg-[#95815A] hover:bg-[#7A6947] text-white font-bold rounded-2xl shadow-md shadow-[#95815A]/25 text-sm"
             >
-              {editingFood ? "Save Product Specifications" : "Publish Homemade Product to Home Plate"}
+              {editingFood ? "Save Product Specifications" : "Publish Homemade Product to HomePlate"}
             </Button>
           </form>
         </Modal>

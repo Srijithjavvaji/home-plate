@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 
@@ -13,6 +13,7 @@ interface LanguageContextType {
 const DICTIONARY: Record<Language, Record<string, string>> = {
   en: {
     tagline: "Homemade Goodness, Delivered with Love.",
+    brand_tagline: "FRESH • FLAVORFUL • ORGANIC",
     home: "Home",
     categories: "Categories",
     search: "Search",
@@ -22,8 +23,8 @@ const DICTIONARY: Record<Language, Record<string, string>> = {
     profile: "Profile",
     popular_foods: "Popular Homemade Delicacies",
     top_cooks: "Featured Home Cooks",
-    how_it_works: "How Home Plate Works",
-    why_choose_us: "Why Choose Home Plate",
+    how_it_works: "How HomePlate Works",
+    why_choose_us: "Why Choose HomePlate",
     pure_veg: "Pure Veg Only",
     add_to_cart: "Add to Cart",
     checkout: "Proceed to Checkout",
@@ -42,6 +43,7 @@ const DICTIONARY: Record<Language, Record<string, string>> = {
   },
   te: {
     tagline: "ప్రేమతో వండిన రుచికరమైన ఇంటి ఆహారం, మీ ముంగిట్లోకి.",
+    brand_tagline: "తాజా • రుచికరమైన • సేంద్రియ",
     home: "హోమ్",
     categories: "విభాగాలు",
     search: "వెతకండి",
@@ -51,8 +53,8 @@ const DICTIONARY: Record<Language, Record<string, string>> = {
     profile: "ప్రొఫైల్",
     popular_foods: "ప్రజాదరణ పొందిన ఇంటి వంటకాలు",
     top_cooks: "నైపుణ్యం గల గృహిణులు",
-    how_it_works: "హోమ్ ప్లేట్ ఎలా పనిచేస్తుంది",
-    why_choose_us: "హోమ్ ప్లేట్ ఎందుకు ఎంచుకోవాలి",
+    how_it_works: "HomePlate ఎలా పనిచేస్తుంది",
+    why_choose_us: "HomePlate ఎందుకు ఎంచుకోవాలి",
     pure_veg: "కేవలం శుద్ధ శాకాహారం",
     add_to_cart: "కార్ట్‌కు జోడించు",
     checkout: "చెల్లింపుకు కొనసాగండి",

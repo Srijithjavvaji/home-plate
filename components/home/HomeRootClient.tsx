@@ -29,7 +29,12 @@ export const HomeRootClient: React.FC<HomeRootClientProps> = ({
   const { user, isLoading } = useAuth();
 
   const isAdminRole = (role?: UserRole) => {
-    return role === "admin" || role === "super_admin" || role === "operations_admin" || role === "seller_support";
+    return (
+      role === "admin" ||
+      role === "super_admin" ||
+      role === "operations_admin" ||
+      role === "seller_support"
+    );
   };
 
   useEffect(() => {
@@ -42,44 +47,43 @@ export const HomeRootClient: React.FC<HomeRootClientProps> = ({
     }
   }, [user, isLoading, router]);
 
-  // Loading indicator with Home Plate branding
   if (isLoading) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-3 bg-[#fafafa]">
-        <div className="w-10 h-10 border-3 border-[#e23744] border-t-transparent rounded-full animate-spin" />
-        <p className="text-xs font-poppins font-medium text-gray-500">Loading Home Plate...</p>
+      <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-3 bg-[#FFE5B8]">
+        <div className="w-10 h-10 border-[3px] border-[#95815A] border-t-transparent rounded-full animate-spin" />
+        <p className="text-xs font-poppins font-medium text-[#5D4B32]">Loading HomePlate...</p>
       </div>
     );
   }
 
-  // 1. Unauthenticated users see dedicated First Screen: Welcome & Login/Signup
   if (!user) {
     return <WelcomeLoginScreen />;
   }
 
-  // 2. Home Cook redirecting state
   if (user.role === "seller") {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-3 bg-[#fafafa]">
-        <div className="w-10 h-10 border-3 border-[#e23744] border-t-transparent rounded-full animate-spin" />
-        <p className="text-xs font-poppins font-medium text-gray-700">Opening Home Cook Kitchen Dashboard...</p>
+      <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-3 bg-[#FFE5B8]">
+        <div className="w-10 h-10 border-[3px] border-[#95815A] border-t-transparent rounded-full animate-spin" />
+        <p className="text-xs font-poppins font-medium text-[#5D4B32]">
+          Opening Home Cook Kitchen Dashboard...
+        </p>
       </div>
     );
   }
 
-  // 3. Admin redirecting state
   if (isAdminRole(user.role)) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-3 bg-[#fafafa]">
-        <div className="w-10 h-10 border-3 border-[#e23744] border-t-transparent rounded-full animate-spin" />
-        <p className="text-xs font-poppins font-medium text-gray-700">Opening Administrator Console...</p>
+      <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-3 bg-[#FFE5B8]">
+        <div className="w-10 h-10 border-[3px] border-[#95815A] border-t-transparent rounded-full animate-spin" />
+        <p className="text-xs font-poppins font-medium text-[#5D4B32]">
+          Opening Administrator Console...
+        </p>
       </div>
     );
   }
 
-  // 4. Authenticated Customer: Displays full Customer Marketplace
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-[#FFE5B8]">
       <Hero />
       <PopularFoodSection foods={foods} />
       <CategoriesSection categories={categories} />

@@ -17,20 +17,18 @@ export const SellerNav: React.FC = () => {
   ];
 
   return (
-    <div className="bg-white border-b border-gray-200">
+    <div className="bg-[#FFF8EC] border-b border-[#E4C99D]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between py-4 gap-4">
           <div>
-            <div className="flex items-center gap-2">
-              <Link
-                href="/"
-                className="text-xs text-gray-500 hover:text-emerald-700 flex items-center gap-1 transition"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Back to Home Plate Storefront</span>
-              </Link>
-            </div>
-            <h1 className="text-xl font-extrabold text-gray-900 mt-1">
+            <Link
+              href="/"
+              className="text-xs text-[#7D6A4E] hover:text-[#5D4B32] flex items-center gap-1 transition"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to HomePlate Storefront</span>
+            </Link>
+            <h1 className="text-xl font-bold text-[#453621] font-playfair mt-1">
               Home Cook Kitchen Portal
             </h1>
           </div>
@@ -44,10 +42,10 @@ export const SellerNav: React.FC = () => {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors",
+                    "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-poppins font-medium whitespace-nowrap transition-colors",
                     isActive
-                      ? "bg-emerald-600 text-white shadow-sm"
-                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                      ? "bg-[#95815A] text-[#FFF8EC] shadow-warm"
+                      : "text-[#5D4B32] hover:text-[#453621] hover:bg-[#F7D9A8]/70"
                   )}
                 >
                   <Icon className="w-4 h-4" />

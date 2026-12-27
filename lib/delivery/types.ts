@@ -1,5 +1,5 @@
 // ==============================================================================
-// HOME PLATE - Delivery Abstraction Layer Types
+// HOMEPLATE - Delivery Abstraction Layer Types
 // Unified multi-provider logistics interface
 // ==============================================================================
 

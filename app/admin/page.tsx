@@ -62,7 +62,7 @@ export default function AdminDashboardPage() {
               <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
                 Platform Overview
               </h1>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#EEF2E8]0/20 text-emerald-400 border border-[#95815A]/30">
                 Live Production
               </span>
             </div>
@@ -167,7 +167,7 @@ export default function AdminDashboardPage() {
 
         {/* Pending Approvals Notice Banner if any */}
         {pendingSellers.length > 0 && (
-          <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-center justify-between">
+          <div className="bg-[#FFE5B8]/650/10 border border-amber-500/30 rounded-2xl p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0" />
               <div>
@@ -181,7 +181,7 @@ export default function AdminDashboardPage() {
             </div>
             <Link
               href="/admin/sellers"
-              className="px-4 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs hover:bg-amber-400 transition"
+              className="px-4 py-1.5 rounded-xl bg-[#FFE5B8]/650 text-slate-950 font-bold text-xs hover:bg-amber-400 transition"
             >
               Review Now
             </Link>

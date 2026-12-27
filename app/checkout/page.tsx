@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -75,14 +75,14 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center p-4 bg-[#fffdfa]">
-        <div className="text-center max-w-sm bg-white p-8 rounded-3xl border border-orange-100 shadow-sm">
-          <ShoppingBag className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-          <h2 className="text-xl font-bold text-gray-900">Cart is empty</h2>
-          <p className="text-xs text-gray-500 mt-1 mb-5">
+      <div className="min-h-[70vh] flex items-center justify-center p-4 bg-[#FFE5B8]">
+        <div className="text-center max-w-sm bg-[#FFF8EC] p-8 rounded-3xl border border-[#E4C99D] shadow-sm">
+          <ShoppingBag className="w-12 h-12 text-[#95815A] mx-auto mb-3" />
+          <h2 className="text-xl font-bold text-[#453621]">Cart is empty</h2>
+          <p className="text-xs text-[#7D6A4E] mt-1 mb-5">
             Add some homemade delicacies to checkout.
           </p>
-          <Button onClick={() => router.push("/foods")} className="w-full bg-orange-600 hover:bg-orange-700">
+          <Button onClick={() => router.push("/foods")} className="w-full bg-[#95815A] hover:bg-[#7A6947]">
             Explore Foods
           </Button>
         </div>
@@ -163,7 +163,7 @@ export default function CheckoutPage() {
           key: orderData.keyId,
           amount: orderData.amount,
           currency: orderData.currency,
-          name: "Home Plate Delivery",
+          name: "HomePlate Delivery",
           description: `Order #${orderData.orderNumber}`,
           order_id: orderData.razorpayOrderId,
           prefill: {
@@ -172,7 +172,7 @@ export default function CheckoutPage() {
             email: user?.email || "customer@homeplate.app",
           },
           theme: {
-            color: "#ea580c", // Brand Orange
+            color: "#95815A", // Brand Orange
           },
           handler: async function (response: any) {
             const verifyRes = await fetch("/api/payments/razorpay/verify", {
@@ -229,7 +229,7 @@ export default function CheckoutPage() {
         const verifyData = await verifyRes.json();
         if (verifyRes.ok && verifyData.success) {
           clearCart();
-          success("Test Payment Verified!", "Home Plate order confirmed successfully.");
+          success("Test Payment Verified!", "HomePlate order confirmed successfully.");
           router.push(`/order-success?orderId=${orderData.orderId}`);
         } else {
           throw new Error("Verification failed");
@@ -248,13 +248,13 @@ export default function CheckoutPage() {
     <>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
-      <div className="min-h-screen bg-[#fffdfa] py-10">
+      <div className="min-h-screen bg-[#FFE5B8] py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#271b15]">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#453621]">
               Delivery & Checkout
             </h1>
-            <p className="text-xs text-[#7c5946] mt-0.5">
+            <p className="text-xs text-[#7D6A4E] mt-0.5">
               Enter your Hyderabad delivery address, choose your delivery slot and preferred payment method
             </p>
           </div>
@@ -270,10 +270,10 @@ export default function CheckoutPage() {
                 )}
 
                 {/* Contact Information */}
-                <div className="bg-white rounded-3xl border border-orange-100 p-6 sm:p-8 shadow-sm space-y-4">
+                <div className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] p-6 sm:p-8 shadow-sm space-y-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <User className="w-4 h-4 text-orange-600" />
-                    <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider">
+                    <User className="w-4 h-4 text-[#95815A]" />
+                    <h3 className="text-sm font-bold text-[#453621] uppercase tracking-wider">
                       Customer Information
                     </h3>
                   </div>
@@ -301,10 +301,10 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* Delivery Address */}
-                <div className="bg-white rounded-3xl border border-orange-100 p-6 sm:p-8 shadow-sm space-y-4">
+                <div className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] p-6 sm:p-8 shadow-sm space-y-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <MapPin className="w-4 h-4 text-orange-600" />
-                    <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider">
+                    <MapPin className="w-4 h-4 text-[#95815A]" />
+                    <h3 className="text-sm font-bold text-[#453621] uppercase tracking-wider">
                       Hyderabad Delivery Address
                     </h3>
                   </div>
@@ -361,10 +361,10 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* Delivery Schedule Slot */}
-                <div className="bg-white rounded-3xl border border-orange-100 p-6 sm:p-8 shadow-sm space-y-4">
+                <div className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] p-6 sm:p-8 shadow-sm space-y-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <Clock className="w-4 h-4 text-orange-600" />
-                    <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider">
+                    <Clock className="w-4 h-4 text-[#95815A]" />
+                    <h3 className="text-sm font-bold text-[#453621] uppercase tracking-wider">
                       Fulfillment Slot
                     </h3>
                   </div>
@@ -373,8 +373,8 @@ export default function CheckoutPage() {
                     <label
                       className={`flex items-center gap-3 p-4 rounded-2xl border cursor-pointer transition-all ${
                         deliverySlot === "asap"
-                          ? "bg-orange-50/70 border-orange-600 ring-2 ring-orange-600/20"
-                          : "bg-gray-50 border-gray-200 hover:bg-gray-100/60"
+                          ? "bg-[#F7D9A8]/70/70 border-[#95815A] ring-2 ring-orange-600/20"
+                          : "bg-[#FFE5B8]/40 border-[#CBB28A] hover:bg-[#F7D9A8]/65/60"
                       }`}
                     >
                       <input
@@ -383,19 +383,19 @@ export default function CheckoutPage() {
                         value="asap"
                         checked={deliverySlot === "asap"}
                         onChange={() => setDeliverySlot("asap")}
-                        className="text-orange-600 focus:ring-orange-500"
+                        className="text-[#95815A] focus:ring-orange-500"
                       />
                       <div>
-                        <strong className="block text-xs font-bold text-gray-900">ASAP Delivery</strong>
-                        <span className="text-[11px] text-gray-500">Dispatched in 35-45 minutes</span>
+                        <strong className="block text-xs font-bold text-[#453621]">ASAP Delivery</strong>
+                        <span className="text-[11px] text-[#7D6A4E]">Dispatched in 35-45 minutes</span>
                       </div>
                     </label>
 
                     <label
                       className={`flex items-center gap-3 p-4 rounded-2xl border cursor-pointer transition-all ${
                         deliverySlot === "scheduled"
-                          ? "bg-orange-50/70 border-orange-600 ring-2 ring-orange-600/20"
-                          : "bg-gray-50 border-gray-200 hover:bg-gray-100/60"
+                          ? "bg-[#F7D9A8]/70/70 border-[#95815A] ring-2 ring-orange-600/20"
+                          : "bg-[#FFE5B8]/40 border-[#CBB28A] hover:bg-[#F7D9A8]/65/60"
                       }`}
                     >
                       <input
@@ -404,19 +404,19 @@ export default function CheckoutPage() {
                         value="scheduled"
                         checked={deliverySlot === "scheduled"}
                         onChange={() => setDeliverySlot("scheduled")}
-                        className="text-orange-600 focus:ring-orange-500"
+                        className="text-[#95815A] focus:ring-orange-500"
                       />
                       <div>
-                        <strong className="block text-xs font-bold text-gray-900">Schedule Delivery</strong>
-                        <span className="text-[11px] text-gray-500">Evening / Next day batch</span>
+                        <strong className="block text-xs font-bold text-[#453621]">Schedule Delivery</strong>
+                        <span className="text-[11px] text-[#7D6A4E]">Evening / Next day batch</span>
                       </div>
                     </label>
                   </div>
                 </div>
 
                 {/* Payment Method Selector */}
-                <div className="bg-white rounded-3xl border border-orange-100 p-6 sm:p-8 shadow-sm space-y-4">
-                  <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-2">
+                <div className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] p-6 sm:p-8 shadow-sm space-y-4">
+                  <h3 className="text-sm font-bold text-[#453621] uppercase tracking-wider mb-2">
                     Select Payment Method
                   </h3>
 
@@ -425,8 +425,8 @@ export default function CheckoutPage() {
                     <label
                       className={`flex items-start gap-4 p-4 rounded-2xl border cursor-pointer transition-all ${
                         paymentMethod === "razorpay"
-                          ? "bg-orange-50/70 border-orange-600 ring-2 ring-orange-600/20"
-                          : "bg-gray-50 border-gray-200 hover:bg-gray-100/60"
+                          ? "bg-[#F7D9A8]/70/70 border-[#95815A] ring-2 ring-orange-600/20"
+                          : "bg-[#FFE5B8]/40 border-[#CBB28A] hover:bg-[#F7D9A8]/65/60"
                       }`}
                     >
                       <input
@@ -435,16 +435,16 @@ export default function CheckoutPage() {
                         value="razorpay"
                         checked={paymentMethod === "razorpay"}
                         onChange={() => setPaymentMethod("razorpay")}
-                        className="mt-1 text-orange-600 focus:ring-orange-500"
+                        className="mt-1 text-[#95815A] focus:ring-orange-500"
                       />
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
-                          <CreditCard className="w-4 h-4 text-orange-700" />
-                          <span className="font-bold text-gray-900 text-sm">
+                          <CreditCard className="w-4 h-4 text-[#5D4B32]" />
+                          <span className="font-bold text-[#453621] text-sm">
                             Razorpay Online Payment (UPI, Cards, NetBanking, Wallets)
                           </span>
                         </div>
-                        <p className="text-xs text-[#7c5946] mt-1 leading-relaxed">
+                        <p className="text-xs text-[#7D6A4E] mt-1 leading-relaxed">
                           Secure 256-bit encrypted gateway. Supports Google Pay, PhonePe, Paytm, BHIM UPI, Debit/Credit cards, and NetBanking.
                         </p>
                       </div>
@@ -454,8 +454,8 @@ export default function CheckoutPage() {
                     <label
                       className={`flex items-start gap-4 p-4 rounded-2xl border cursor-pointer transition-all ${
                         paymentMethod === "cod"
-                          ? "bg-orange-50/70 border-orange-600 ring-2 ring-orange-600/20"
-                          : "bg-gray-50 border-gray-200 hover:bg-gray-100/60"
+                          ? "bg-[#F7D9A8]/70/70 border-[#95815A] ring-2 ring-orange-600/20"
+                          : "bg-[#FFE5B8]/40 border-[#CBB28A] hover:bg-[#F7D9A8]/65/60"
                       }`}
                     >
                       <input
@@ -464,16 +464,16 @@ export default function CheckoutPage() {
                         value="cod"
                         checked={paymentMethod === "cod"}
                         onChange={() => setPaymentMethod("cod")}
-                        className="mt-1 text-orange-600 focus:ring-orange-500"
+                        className="mt-1 text-[#95815A] focus:ring-orange-500"
                       />
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
-                          <Banknote className="w-4 h-4 text-orange-700" />
-                          <span className="font-bold text-gray-900 text-sm">
+                          <Banknote className="w-4 h-4 text-[#5D4B32]" />
+                          <span className="font-bold text-[#453621] text-sm">
                             Cash on Delivery (COD)
                           </span>
                         </div>
-                        <p className="text-xs text-[#7c5946] mt-1">
+                        <p className="text-xs text-[#7D6A4E] mt-1">
                           Pay directly to our delivery courier when your fresh homemade items arrive.
                         </p>
                       </div>
@@ -484,33 +484,33 @@ export default function CheckoutPage() {
 
               {/* Right Column: Order Summary Sidebar */}
               <div className="lg:col-span-5 space-y-4">
-                <div className="bg-white rounded-3xl border border-orange-100 p-6 sm:p-8 shadow-sm space-y-5">
-                  <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-gray-900">
+                <div className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] p-6 sm:p-8 shadow-sm space-y-5">
+                  <div className="flex items-center justify-between border-b border-[#E4C99D] pb-3">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#453621]">
                       Order Summary ({items.length} items)
                     </h3>
-                    <span className="text-xs font-semibold text-orange-700">
+                    <span className="text-xs font-semibold text-[#5D4B32]">
                       {uniqueSellersCount} Kitchen{uniqueSellersCount > 1 ? "s" : ""}
                     </span>
                   </div>
 
                   {/* Multi-kitchen grouped items */}
-                  <div className="max-h-72 overflow-y-auto divide-y divide-gray-100 pr-1">
+                  <div className="max-h-72 overflow-y-auto divide-y divide-[#E4C99D]/70 pr-1">
                     {Object.entries(sellerGroups).map(([sId, group]) => (
                       <div key={sId} className="py-2.5">
-                        <span className="text-[10px] font-bold text-orange-800 uppercase tracking-wider bg-orange-50 px-2 py-0.5 rounded">
+                        <span className="text-[10px] font-bold text-[#5D4B32] uppercase tracking-wider bg-[#F7D9A8]/70 px-2 py-0.5 rounded">
                           {group.name}
                         </span>
                         <div className="mt-1 space-y-1.5">
                           {group.items.map(({ food, quantity }) => (
                             <div key={food.id} className="flex items-center justify-between text-xs">
                               <div className="flex-1 pr-3 truncate">
-                                <p className="font-semibold text-gray-900 truncate">{food.name}</p>
-                                <p className="text-gray-500 text-[10px]">
+                                <p className="font-semibold text-[#453621] truncate">{food.name}</p>
+                                <p className="text-[#7D6A4E] text-[10px]">
                                   {quantity} × {formatPrice(food.price)} ({food.net_weight || food.serving_info})
                                 </p>
                               </div>
-                              <span className="font-bold text-gray-950 shrink-0">
+                              <span className="font-bold text-[#453621] shrink-0">
                                 {formatPrice(food.price * quantity)}
                               </span>
                             </div>
@@ -521,33 +521,33 @@ export default function CheckoutPage() {
                   </div>
 
                   {/* Price Calculations */}
-                  <div className="space-y-2 pt-3 border-t border-gray-100 text-xs text-gray-600">
+                  <div className="space-y-2 pt-3 border-t border-[#E4C99D] text-xs text-[#6E5A3E]">
                     <div className="flex justify-between">
                       <span>Item Subtotal</span>
-                      <span className="font-semibold text-gray-900">{formatPrice(subtotal)}</span>
+                      <span className="font-semibold text-[#453621]">{formatPrice(subtotal)}</span>
                     </div>
 
                     <div className="flex justify-between items-center">
                       <span>Delivery Fee</span>
                       {deliveryFee === 0 ? (
-                        <span className="font-bold text-emerald-700 uppercase text-[10px] bg-emerald-50 px-1.5 py-0.5 rounded">
+                        <span className="font-bold text-[#4C603F] uppercase text-[10px] bg-[#EEF2E8] px-1.5 py-0.5 rounded">
                           FREE
                         </span>
                       ) : (
-                        <span className="font-semibold text-gray-900">{formatPrice(deliveryFee)}</span>
+                        <span className="font-semibold text-[#453621]">{formatPrice(deliveryFee)}</span>
                       )}
                     </div>
 
                     {discount > 0 && (
-                      <div className="flex justify-between text-orange-700 font-semibold">
+                      <div className="flex justify-between text-[#5D4B32] font-semibold">
                         <span>Coupon Savings {appliedCoupon && `(${appliedCoupon.code})`}</span>
                         <span>- {formatPrice(discount)}</span>
                       </div>
                     )}
 
-                    <div className="border-t border-gray-100 pt-3 flex justify-between items-baseline text-base font-extrabold text-gray-950">
+                    <div className="border-t border-[#E4C99D] pt-3 flex justify-between items-baseline text-base font-extrabold text-[#453621]">
                       <span>Total Amount to Pay</span>
-                      <span className="text-2xl text-orange-600">
+                      <span className="text-2xl text-[#95815A]">
                         {formatPrice(total)}
                       </span>
                     </div>
@@ -557,7 +557,7 @@ export default function CheckoutPage() {
                   <Button
                     type="submit"
                     isLoading={isProcessing}
-                    className="w-full py-4 text-base bg-orange-600 hover:bg-orange-700 text-white font-bold"
+                    className="w-full py-4 text-base bg-[#95815A] hover:bg-[#7A6947] text-white font-bold"
                     rightIcon={<ArrowRight className="w-5 h-5" />}
                   >
                     {paymentMethod === "razorpay"
@@ -565,8 +565,8 @@ export default function CheckoutPage() {
                       : `Confirm Cash on Delivery Order`}
                   </Button>
 
-                  <div className="flex items-center justify-center gap-2 text-[11px] text-gray-500 pt-2">
-                    <ShieldCheck className="w-4 h-4 text-orange-600" />
+                  <div className="flex items-center justify-center gap-2 text-[11px] text-[#7D6A4E] pt-2">
+                    <ShieldCheck className="w-4 h-4 text-[#95815A]" />
                     <span>Official 256-Bit Razorpay & Shadowfax Integration</span>
                   </div>
                 </div>

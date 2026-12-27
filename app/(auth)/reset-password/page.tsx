@@ -52,40 +52,40 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#fffdfa]">
-      <div className="max-w-md w-full space-y-6 bg-white p-7 sm:p-9 rounded-3xl border border-orange-100 shadow-card">
+    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#FFE5B8]">
+      <div className="max-w-md w-full space-y-6 bg-[#FFF8EC] p-7 sm:p-9 rounded-3xl border border-[#E4C99D] shadow-card">
         {/* Header */}
         <div className="text-center">
           <Link href="/" className="inline-block">
-            <div className="w-13 h-13 rounded-2xl bg-orange-600 flex items-center justify-center text-white mx-auto shadow-md shadow-orange-600/30 mb-3 hover:scale-105 transition-transform">
+            <div className="w-13 h-13 rounded-2xl bg-[#95815A] flex items-center justify-center text-white mx-auto shadow-md shadow-[#95815A]/25 mb-3 hover:scale-105 transition-transform">
               <KeyRound className="w-7 h-7" />
             </div>
           </Link>
-          <h1 className="text-2xl font-extrabold text-[#26140e] tracking-tight">
+          <h1 className="text-2xl font-extrabold text-[#453621] tracking-tight">
             Create New Password
           </h1>
-          <p className="text-xs text-stone-500 mt-1">
-            Choose a strong new password for your Home Plate account
+          <p className="text-xs text-[#7D6A4E] mt-1">
+            Choose a strong new password for your HomePlate account
           </p>
         </div>
 
         {isSuccess ? (
           <div className="text-center py-6 space-y-4">
-            <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
+            <div className="w-16 h-16 rounded-full bg-[#E3EBD8] text-[#5C6E4D] flex items-center justify-center mx-auto shadow-sm">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <div className="space-y-1">
-              <h2 className="text-lg font-bold text-stone-900">
+              <h2 className="text-lg font-bold text-[#453621]">
                 Password Successfully Reset
               </h2>
-              <p className="text-xs text-stone-600 max-w-xs mx-auto">
+              <p className="text-xs text-[#6E5A3E] max-w-xs mx-auto">
                 You can now sign in with your updated credentials.
               </p>
             </div>
             <div className="pt-2">
               <Link
                 href="/login"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold transition shadow-md"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 bg-[#95815A] hover:bg-[#7A6947] text-white rounded-xl text-xs font-bold transition shadow-md"
               >
                 <span>Proceed to Sign In</span>
                 <ArrowRight className="w-4 h-4" />
@@ -94,7 +94,7 @@ export default function ResetPasswordPage() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900">
+            <div className="p-3 bg-[#FFE5B8]/65 border border-[#DFC086] rounded-xl text-xs text-amber-900">
               <span className="font-bold">Demo Verification Code:</span> Use <strong>1234</strong>
             </div>
 
@@ -115,7 +115,7 @@ export default function ResetPasswordPage() {
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder="••••••••"
-              leftIcon={<Lock className="w-4 h-4 text-stone-400" />}
+              leftIcon={<Lock className="w-4 h-4 text-[#95815A]" />}
               helperText="Minimum 6 characters with mixed letters and numbers"
             />
 
@@ -126,13 +126,13 @@ export default function ResetPasswordPage() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="••••••••"
-              leftIcon={<Lock className="w-4 h-4 text-stone-400" />}
+              leftIcon={<Lock className="w-4 h-4 text-[#95815A]" />}
             />
 
             <Button
               type="submit"
               isLoading={isLoading}
-              className="w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl shadow-md shadow-orange-600/20"
+              className="w-full py-3 bg-[#95815A] hover:bg-[#7A6947] text-white font-bold rounded-xl shadow-md shadow-orange-600/20"
             >
               Update Password
               <ArrowRight className="w-4 h-4 ml-1.5" />

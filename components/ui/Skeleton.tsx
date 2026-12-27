@@ -7,7 +7,7 @@ export const Skeleton: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 }) => {
   return (
     <div
-      className={cn("animate-pulse rounded-lg bg-gray-200/80", className)}
+      className={cn("animate-pulse rounded-lg bg-[#F7D9A8]/80", className)}
       {...props}
     />
   );

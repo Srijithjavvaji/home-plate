@@ -7,8 +7,8 @@ import { useAuth } from "@/lib/context/AuthContext";
 import { useToast } from "@/lib/context/ToastContext";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { HomePlateLogo } from "@/components/brand/HomePlateLogo";
 import {
-  UtensilsCrossed,
   Lock,
   Mail,
   User,
@@ -45,7 +45,7 @@ export default function RegisterPage() {
     if (!password) return { label: "", color: "" };
     if (password.length < 6) return { label: "Too weak (minimum 6 characters)", color: "text-rose-600" };
     if (password.length >= 8 && /[A-Z]/.test(password) && /[0-9]/.test(password)) {
-      return { label: "Strong password", color: "text-emerald-600" };
+      return { label: "Strong password", color: "text-[#5C6E4D]" };
     }
     return { label: "Moderate password", color: "text-amber-600" };
   };
@@ -107,7 +107,7 @@ export default function RegisterPage() {
     setIsLoading(false);
 
     if (res.success) {
-      success("Welcome to Home Plate!", "Your customer account has been created.");
+      success("Welcome to HomePlate!", "Your customer account has been created.");
       router.push("/");
     } else {
       setErrorMessage(res.error || "Registration failed. Please try again.");
@@ -118,23 +118,21 @@ export default function RegisterPage() {
   const strength = getPasswordStrength();
 
   return (
-    <div className="min-h-[92vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#fffdfa]">
-      <div className="max-w-md w-full space-y-6 bg-white p-7 sm:p-9 rounded-3xl border border-orange-100 shadow-card">
+    <div className="min-h-[92vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#FFE5B8]">
+      <div className="max-w-md w-full space-y-6 bg-[#FFF8EC] p-7 sm:p-9 rounded-3xl border border-[#E4C99D] shadow-card">
         {/* Brand Header */}
         <div className="text-center">
-          <Link href="/" className="inline-block">
-            <div className="w-13 h-13 rounded-2xl bg-orange-600 flex items-center justify-center text-white mx-auto shadow-md shadow-orange-600/30 mb-3 hover:scale-105 transition-transform">
-              <UtensilsCrossed className="w-7 h-7" />
-            </div>
+          <Link href="/" className="inline-flex justify-center mb-3">
+            <HomePlateLogo size={54} />
           </Link>
-          <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-orange-700 bg-orange-100/70 w-fit mx-auto px-3 py-0.5 rounded-full mb-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-orange-600" />
-            <span>Join Home Plate Family</span>
+          <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-[#5D4B32] bg-[#F7D9A8]/70 w-fit mx-auto px-3 py-0.5 rounded-full mb-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#95815A]" />
+            <span>Join HomePlate Family</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-[#26140e] tracking-tight">
+          <h1 className="text-2xl font-extrabold text-[#453621] tracking-tight">
             Create Customer Account
           </h1>
-          <p className="text-xs text-stone-500 mt-1">
+          <p className="text-xs text-[#7D6A4E] mt-1">
             Discover homemade goodness delivered fresh across Hyderabad.
           </p>
         </div>
@@ -155,7 +153,7 @@ export default function RegisterPage() {
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="e.g. Rahul Sharma"
-              leftIcon={<User className="w-4 h-4 text-stone-400" />}
+              leftIcon={<User className="w-4 h-4 text-[#95815A]" />}
             />
 
             <Input
@@ -165,7 +163,7 @@ export default function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              leftIcon={<Mail className="w-4 h-4 text-stone-400" />}
+              leftIcon={<Mail className="w-4 h-4 text-[#95815A]" />}
             />
 
             <Input
@@ -175,7 +173,7 @@ export default function RegisterPage() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="9876543210"
-              leftIcon={<Phone className="w-4 h-4 text-stone-400" />}
+              leftIcon={<Phone className="w-4 h-4 text-[#95815A]" />}
               helperText="Used for delivery order updates and OTP confirmation"
             />
 
@@ -187,7 +185,7 @@ export default function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                leftIcon={<Lock className="w-4 h-4 text-stone-400" />}
+                leftIcon={<Lock className="w-4 h-4 text-[#95815A]" />}
               />
               {strength.label && (
                 <p className={`text-[11px] font-semibold mt-1 ${strength.color}`}>
@@ -203,7 +201,7 @@ export default function RegisterPage() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="••••••••"
-              leftIcon={<Lock className="w-4 h-4 text-stone-400" />}
+              leftIcon={<Lock className="w-4 h-4 text-[#95815A]" />}
             />
 
             {/* Terms acceptance */}
@@ -212,15 +210,15 @@ export default function RegisterPage() {
                 type="checkbox"
                 checked={agreeTerms}
                 onChange={(e) => setAgreeTerms(e.target.checked)}
-                className="mt-0.5 rounded border-stone-300 text-orange-600 focus:ring-orange-500"
+                className="mt-0.5 rounded border-stone-300 text-[#95815A] focus:ring-orange-500"
               />
-              <span className="text-xs text-stone-600 leading-snug">
-                I agree to Home Plate&apos;s{" "}
-                <Link href="/terms" className="text-orange-600 underline font-semibold">
+              <span className="text-xs text-[#6E5A3E] leading-snug">
+                I agree to HomePlate&apos;s{" "}
+                <Link href="/terms" className="text-[#95815A] underline font-semibold">
                   Terms of Service
                 </Link>{" "}
                 and{" "}
-                <Link href="/privacy" className="text-orange-600 underline font-semibold">
+                <Link href="/privacy" className="text-[#95815A] underline font-semibold">
                   Privacy Policy
                 </Link>
                 .
@@ -230,7 +228,7 @@ export default function RegisterPage() {
             <Button
               type="submit"
               isLoading={isLoading}
-              className="w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl shadow-md shadow-orange-600/20"
+              className="w-full py-3 bg-[#95815A] hover:bg-[#7A6947] text-white font-bold rounded-xl shadow-md shadow-orange-600/20"
             >
               Verify Mobile & Continue
               <ArrowRight className="w-4 h-4 ml-1.5" />
@@ -239,10 +237,10 @@ export default function RegisterPage() {
         ) : (
           /* Step 2: OTP Verification */
           <form onSubmit={handleOtpVerify} className="space-y-4">
-            <div className="p-3 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-900 space-y-1">
+            <div className="p-3 bg-[#FFE5B8]/65 border border-[#DFC086] rounded-2xl text-xs text-amber-900 space-y-1">
               <p className="font-bold">Mobile Verification Code Sent</p>
               <p>We sent a 4-digit verification code to <strong>{phone}</strong>.</p>
-              <p className="font-semibold text-orange-700">Demo Code: 1234</p>
+              <p className="font-semibold text-[#5D4B32]">Demo Code: 1234</p>
             </div>
 
             <Input
@@ -259,7 +257,7 @@ export default function RegisterPage() {
             <Button
               type="submit"
               isLoading={isLoading}
-              className="w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl shadow-md"
+              className="w-full py-3 bg-[#95815A] hover:bg-[#7A6947] text-white font-bold rounded-xl shadow-md"
             >
               Confirm & Complete Signup
               <CheckCircle2 className="w-4 h-4 ml-1.5" />
@@ -269,14 +267,14 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={() => setStep("form")}
-                className="text-stone-500 hover:text-stone-800 font-medium"
+                className="text-[#7D6A4E] hover:text-[#5D4B32] font-medium"
               >
                 &larr; Edit Details
               </button>
               <button
                 type="button"
                 onClick={() => success("New OTP Sent!", "Use demo code: 1234")}
-                className="text-orange-600 hover:text-orange-700 font-semibold underline"
+                className="text-[#95815A] hover:text-[#5D4B32] font-semibold underline"
               >
                 Resend Code
               </button>
@@ -285,17 +283,17 @@ export default function RegisterPage() {
         )}
 
         {/* Home Cook Banner */}
-        <div className="p-3.5 bg-orange-50/70 rounded-2xl border border-orange-200/80 flex items-center justify-between">
+        <div className="p-3.5 bg-[#F7D9A8]/70/70 rounded-2xl border border-[#CBB28A]/80 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ChefHat className="w-5 h-5 text-orange-600 shrink-0" />
+            <ChefHat className="w-5 h-5 text-[#95815A] shrink-0" />
             <div>
-              <p className="text-xs font-bold text-orange-950">Are you a Home Cook?</p>
-              <p className="text-[11px] text-stone-600">Sell homemade food & earn directly</p>
+              <p className="text-xs font-bold text-[#453621]">Are you a Home Cook?</p>
+              <p className="text-[11px] text-[#6E5A3E]">Sell homemade food & earn directly</p>
             </div>
           </div>
           <Link
             href="/seller/register"
-            className="px-3 py-1 bg-white hover:bg-orange-100 text-orange-700 text-xs font-bold rounded-lg border border-orange-200 transition"
+            className="px-3 py-1 bg-[#FFF8EC] hover:bg-[#F7D9A8] text-[#5D4B32] text-xs font-bold rounded-lg border border-[#CBB28A] transition"
           >
             Join as Cook &rarr;
           </Link>
@@ -303,9 +301,9 @@ export default function RegisterPage() {
 
         {/* Footer */}
         <div className="text-center pt-2 border-t border-stone-100">
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[#6E5A3E]">
             Already have an account?{" "}
-            <Link href="/login" className="font-bold text-orange-600 hover:text-orange-700 hover:underline">
+            <Link href="/login" className="font-bold text-[#95815A] hover:text-[#5D4B32] hover:underline">
               Sign In
             </Link>
           </p>

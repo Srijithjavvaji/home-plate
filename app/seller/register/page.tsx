@@ -147,47 +147,47 @@ export default function SellerRegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fffdfa] py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FFE5B8] py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-8">
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="w-14 h-14 rounded-2xl bg-orange-600 flex items-center justify-center text-white mx-auto shadow-md shadow-orange-600/30">
+          <div className="w-14 h-14 rounded-2xl bg-[#95815A] flex items-center justify-center text-white mx-auto shadow-md shadow-[#95815A]/25">
             <ChefHat className="w-7 h-7" />
           </div>
-          <span className="inline-block text-xs font-bold uppercase tracking-wider text-orange-800 bg-orange-100/80 px-3 py-1 rounded-full border border-orange-200">
-            Home Plate Hyderabad • Partner Kitchen Onboarding
+          <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#5D4B32] bg-[#F7D9A8] px-3 py-1 rounded-full border border-[#CBB28A]">
+            HomePlate Hyderabad • Partner Kitchen Onboarding
           </span>
-          <h1 className="text-3xl font-extrabold text-[#26140e] tracking-tight">
+          <h1 className="text-3xl font-extrabold text-[#453621] tracking-tight">
             Register Your Home Kitchen
           </h1>
-          <p className="text-xs sm:text-sm text-stone-600 max-w-lg mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#6E5A3E] max-w-lg mx-auto leading-relaxed">
             Share your authentic homemade creations with thousands of food lovers across Hyderabad. Direct weekly payouts, zero upfront fees.
           </p>
         </div>
 
         {/* 4-Step Progress Indicator */}
         <div className="grid grid-cols-4 gap-2 text-center text-xs font-bold">
-          <div className={`p-2.5 rounded-xl border transition ${step >= 1 ? "bg-orange-50 border-orange-300 text-orange-800" : "bg-stone-50 border-stone-200 text-stone-400"}`}>
+          <div className={`p-2.5 rounded-xl border transition ${step >= 1 ? "bg-[#F7D9A8]/70 border-orange-300 text-[#5D4B32]" : "bg-stone-50 border-stone-200 text-[#95815A]"}`}>
             1. Kitchen Info
           </div>
-          <div className={`p-2.5 rounded-xl border transition ${step >= 2 ? "bg-orange-50 border-orange-300 text-orange-800" : "bg-stone-50 border-stone-200 text-stone-400"}`}>
+          <div className={`p-2.5 rounded-xl border transition ${step >= 2 ? "bg-[#F7D9A8]/70 border-orange-300 text-[#5D4B32]" : "bg-stone-50 border-stone-200 text-[#95815A]"}`}>
             2. FSSAI Details
           </div>
-          <div className={`p-2.5 rounded-xl border transition ${step >= 3 ? "bg-orange-50 border-orange-300 text-orange-800" : "bg-stone-50 border-stone-200 text-stone-400"}`}>
+          <div className={`p-2.5 rounded-xl border transition ${step >= 3 ? "bg-[#F7D9A8]/70 border-orange-300 text-[#5D4B32]" : "bg-stone-50 border-stone-200 text-[#95815A]"}`}>
             3. Bank & Payouts
           </div>
-          <div className={`p-2.5 rounded-xl border transition ${step >= 4 ? "bg-orange-50 border-orange-300 text-orange-800" : "bg-stone-50 border-stone-200 text-stone-400"}`}>
+          <div className={`p-2.5 rounded-xl border transition ${step >= 4 ? "bg-[#F7D9A8]/70 border-orange-300 text-[#5D4B32]" : "bg-stone-50 border-stone-200 text-[#95815A]"}`}>
             4. Review & Submit
           </div>
         </div>
 
         {/* Multi-Step Container */}
-        <div className="bg-white rounded-3xl border border-orange-100 p-6 sm:p-10 shadow-card">
+        <div className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] p-6 sm:p-10 shadow-card">
           {/* STEP 1: Kitchen Profile */}
           {step === 1 && (
             <form onSubmit={handleStep1Submit} className="space-y-5">
-              <h2 className="text-lg font-bold text-[#26140e] flex items-center gap-2">
-                <Building className="w-5 h-5 text-orange-600" />
+              <h2 className="text-lg font-bold text-[#453621] flex items-center gap-2">
+                <Building className="w-5 h-5 text-[#95815A]" />
                 <span>Step 1: Home Cook & Kitchen Identity</span>
               </h2>
 
@@ -228,7 +228,7 @@ export default function SellerRegisterPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">
+                <label className="block text-xs font-semibold text-[#5D4B32] mb-1">
                   Kitchen Bio & Story (Minimum 20 characters)
                 </label>
                 <textarea
@@ -237,7 +237,7 @@ export default function SellerRegisterPage() {
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder="Share how long you have been preparing authentic recipes, family heritage, and special spices..."
-                  className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                  className="w-full text-xs p-3 rounded-xl border border-stone-200 focus:outline-none focus:border-[#95815A] focus:ring-1 focus:ring-orange-500"
                 />
               </div>
 
@@ -261,7 +261,7 @@ export default function SellerRegisterPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-2">
+                <label className="block text-xs font-semibold text-[#5D4B32] mb-2">
                   Select Your Homemade Specialties
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -279,8 +279,8 @@ export default function SellerRegisterPage() {
                       onClick={() => toggleSpecialty(cat)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
                         specialties.includes(cat)
-                          ? "bg-orange-600 text-white border-orange-600"
-                          : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-orange-50"
+                          ? "bg-[#95815A] text-white border-[#95815A]"
+                          : "bg-stone-50 text-[#5D4B32] border-stone-200 hover:bg-[#F7D9A8]/70"
                       }`}
                     >
                       {cat}
@@ -290,7 +290,7 @@ export default function SellerRegisterPage() {
               </div>
 
               <div className="flex justify-end pt-4 border-t border-stone-100">
-                <Button type="submit" className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-6 rounded-xl">
+                <Button type="submit" className="bg-[#95815A] hover:bg-[#7A6947] text-white font-bold py-2.5 px-6 rounded-xl">
                   Next: FSSAI Compliance &rarr;
                 </Button>
               </div>
@@ -300,12 +300,12 @@ export default function SellerRegisterPage() {
           {/* STEP 2: FSSAI Compliance */}
           {step === 2 && (
             <form onSubmit={handleStep2Submit} className="space-y-5">
-              <h2 className="text-lg font-bold text-[#26140e] flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-orange-600" />
+              <h2 className="text-lg font-bold text-[#453621] flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-[#95815A]" />
                 <span>Step 2: Food Safety & FSSAI Standards</span>
               </h2>
 
-              <p className="text-xs text-stone-600">
+              <p className="text-xs text-[#6E5A3E]">
                 Under FSSAI food safety regulations, every home cook selling packaged or cooked food must possess a 14-digit FSSAI Registration or Application Acknowledgement.
               </p>
 
@@ -313,19 +313,19 @@ export default function SellerRegisterPage() {
                 {[
                   { id: "have_reg", title: "Have 14-Digit FSSAI", desc: "Already registered" },
                   { id: "have_ack", title: "Have Acknowledgement", desc: "Applied & awaiting number" },
-                  { id: "need_help", title: "Need Free Assistance", desc: "Home Plate will help apply" },
+                  { id: "need_help", title: "Need Free Assistance", desc: "HomePlate will help apply" },
                 ].map((opt) => (
                   <div
                     key={opt.id}
                     onClick={() => setFssaiStatus(opt.id as any)}
                     className={`p-3.5 rounded-2xl border cursor-pointer transition text-left ${
                       fssaiStatus === opt.id
-                        ? "bg-orange-50 border-orange-400 text-orange-900 shadow-sm"
-                        : "bg-white border-stone-200 hover:bg-stone-50"
+                        ? "bg-[#F7D9A8]/70 border-orange-400 text-[#453621] shadow-sm"
+                        : "bg-[#FFF8EC] border-stone-200 hover:bg-stone-50"
                     }`}
                   >
                     <p className="text-xs font-bold">{opt.title}</p>
-                    <p className="text-[11px] text-stone-500 mt-0.5">{opt.desc}</p>
+                    <p className="text-[11px] text-[#7D6A4E] mt-0.5">{opt.desc}</p>
                   </div>
                 ))}
               </div>
@@ -348,8 +348,8 @@ export default function SellerRegisterPage() {
                   />
                 </div>
               ) : (
-                <div className="p-4 bg-amber-50 rounded-2xl border border-amber-200 text-xs text-amber-900">
-                  <span className="font-bold">Home Plate FSSAI Support:</span> Our team will assist you with filling Form A for FSSAI registration within 24 hours of completing this signup.
+                <div className="p-4 bg-[#FFE5B8]/65 rounded-2xl border border-[#DFC086] text-xs text-amber-900">
+                  <span className="font-bold">HomePlate FSSAI Support:</span> Our team will assist you with filling Form A for FSSAI registration within 24 hours of completing this signup.
                 </div>
               )}
 
@@ -359,9 +359,9 @@ export default function SellerRegisterPage() {
                     type="checkbox"
                     checked={declarationCleanWater}
                     onChange={(e) => setDeclarationCleanWater(e.target.checked)}
-                    className="mt-0.5 rounded border-stone-300 text-orange-600 focus:ring-orange-500"
+                    className="mt-0.5 rounded border-stone-300 text-[#95815A] focus:ring-orange-500"
                   />
-                  <span className="text-xs text-stone-700">
+                  <span className="text-xs text-[#5D4B32]">
                     I declare that all food items are prepared using 100% RO/purified drinking water in a clean, hygienic kitchen.
                   </span>
                 </label>
@@ -370,9 +370,9 @@ export default function SellerRegisterPage() {
                     type="checkbox"
                     checked={declarationPackaging}
                     onChange={(e) => setDeclarationPackaging(e.target.checked)}
-                    className="mt-0.5 rounded border-stone-300 text-orange-600 focus:ring-orange-500"
+                    className="mt-0.5 rounded border-stone-300 text-[#95815A] focus:ring-orange-500"
                   />
-                  <span className="text-xs text-stone-700">
+                  <span className="text-xs text-[#5D4B32]">
                     I declare that all packaged sweets, pickles, and snacks will be sealed in food-grade airtight containers.
                   </span>
                 </label>
@@ -382,11 +382,11 @@ export default function SellerRegisterPage() {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="px-4 py-2 text-xs font-bold text-stone-600 hover:text-stone-900"
+                  className="px-4 py-2 text-xs font-bold text-[#6E5A3E] hover:text-[#453621]"
                 >
                   &larr; Back
                 </button>
-                <Button type="submit" className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-6 rounded-xl">
+                <Button type="submit" className="bg-[#95815A] hover:bg-[#7A6947] text-white font-bold py-2.5 px-6 rounded-xl">
                   Next: Bank Payouts &rarr;
                 </Button>
               </div>
@@ -396,13 +396,13 @@ export default function SellerRegisterPage() {
           {/* STEP 3: Bank Details */}
           {step === 3 && (
             <form onSubmit={handleStep3Submit} className="space-y-5">
-              <h2 className="text-lg font-bold text-[#26140e] flex items-center gap-2">
-                <Landmark className="w-5 h-5 text-orange-600" />
+              <h2 className="text-lg font-bold text-[#453621] flex items-center gap-2">
+                <Landmark className="w-5 h-5 text-[#95815A]" />
                 <span>Step 3: Bank Account for Direct Payouts</span>
               </h2>
 
-              <p className="text-xs text-stone-600">
-                Home Plate processes direct bank settlements every Tuesday for all dispatched orders. Zero commission deducted on your first 100 orders!
+              <p className="text-xs text-[#6E5A3E]">
+                HomePlate processes direct bank settlements every Tuesday for all dispatched orders. Zero commission deducted on your first 100 orders!
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -448,13 +448,13 @@ export default function SellerRegisterPage() {
                   placeholder="HDFC0001234"
                 />
                 <div>
-                  <label className="block text-xs font-semibold text-stone-700 mb-1">
+                  <label className="block text-xs font-semibold text-[#5D4B32] mb-1">
                     Identity Document Type
                   </label>
                   <select
                     value={idType}
                     onChange={(e) => setIdType(e.target.value as any)}
-                    className="w-full text-xs p-2.5 rounded-xl border border-stone-200 bg-white"
+                    className="w-full text-xs p-2.5 rounded-xl border border-stone-200 bg-[#FFF8EC]"
                   >
                     <option value="aadhaar">Aadhaar Card</option>
                     <option value="pan">PAN Card</option>
@@ -474,11 +474,11 @@ export default function SellerRegisterPage() {
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="px-4 py-2 text-xs font-bold text-stone-600 hover:text-stone-900"
+                  className="px-4 py-2 text-xs font-bold text-[#6E5A3E] hover:text-[#453621]"
                 >
                   &larr; Back
                 </button>
-                <Button type="submit" className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-6 rounded-xl">
+                <Button type="submit" className="bg-[#95815A] hover:bg-[#7A6947] text-white font-bold py-2.5 px-6 rounded-xl">
                   Next: Review & Submit &rarr;
                 </Button>
               </div>
@@ -488,43 +488,43 @@ export default function SellerRegisterPage() {
           {/* STEP 4: Review & Final Submission */}
           {step === 4 && (
             <div className="space-y-6">
-              <h2 className="text-lg font-bold text-[#26140e] flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-orange-600" />
+              <h2 className="text-lg font-bold text-[#453621] flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-[#95815A]" />
                 <span>Step 4: Review Your Kitchen Details</span>
               </h2>
 
-              <div className="p-4 bg-orange-50/70 rounded-2xl border border-orange-200 space-y-3 text-xs text-stone-800">
+              <div className="p-4 bg-[#F7D9A8]/70/70 rounded-2xl border border-[#CBB28A] space-y-3 text-xs text-[#5D4B32]">
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Cook Name:</span>
+                  <span className="text-[#7D6A4E]">Cook Name:</span>
                   <span className="font-bold">{fullName}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Kitchen Name:</span>
+                  <span className="text-[#7D6A4E]">Kitchen Name:</span>
                   <span className="font-bold">{kitchenName}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Address:</span>
+                  <span className="text-[#7D6A4E]">Address:</span>
                   <span className="font-bold">{address}, {pincode}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">FSSAI Status:</span>
+                  <span className="text-[#7D6A4E]">FSSAI Status:</span>
                   <span className="font-bold">{fssaiNumber || "Form A Assistance Requested"}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Payout Bank:</span>
+                  <span className="text-[#7D6A4E]">Payout Bank:</span>
                   <span className="font-bold">{bankName} ({ifscCode})</span>
                 </div>
               </div>
 
-              <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 text-xs text-stone-600">
-                By submitting this application, you agree to uphold Home Plate&apos;s food safety standards, hygiene checklist, and partner cook charter. You will be routed to the FSSAI verification checklist to complete document proofs.
+              <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 text-xs text-[#6E5A3E]">
+                By submitting this application, you agree to uphold HomePlate&apos;s food safety standards, hygiene checklist, and partner cook charter. You will be routed to the FSSAI verification checklist to complete document proofs.
               </div>
 
               <div className="flex justify-between pt-4 border-t border-stone-100">
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="px-4 py-2 text-xs font-bold text-stone-600 hover:text-stone-900"
+                  className="px-4 py-2 text-xs font-bold text-[#6E5A3E] hover:text-[#453621]"
                 >
                   &larr; Back
                 </button>
@@ -532,7 +532,7 @@ export default function SellerRegisterPage() {
                   type="button"
                   onClick={handleFinalSubmit}
                   isLoading={isLoading}
-                  className="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-xl shadow-md shadow-orange-600/30"
+                  className="bg-[#95815A] hover:bg-[#7A6947] text-white font-bold py-3 px-8 rounded-xl shadow-md shadow-[#95815A]/25"
                 >
                   Submit Kitchen Application
                   <CheckCircle2 className="w-4 h-4 ml-1.5" />

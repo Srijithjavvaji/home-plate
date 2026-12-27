@@ -26,7 +26,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      "inline-flex items-center justify-center font-medium transition-all duration-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98]";
+      "inline-flex items-center justify-center font-poppins font-medium transition-all duration-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#FFE5B8] disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98]";
 
     const sizeStyles = {
       sm: "px-3 py-1.5 text-xs gap-1.5",
@@ -36,15 +36,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantStyles = {
       primary:
-        "bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500 shadow-sm shadow-emerald-600/20 hover:shadow-md hover:shadow-emerald-600/30",
+        "bg-[#95815A] text-[#FFF8EC] hover:bg-[#7A6947] focus:ring-[#95815A] shadow-warm",
       secondary:
-        "bg-emerald-50 text-emerald-800 hover:bg-emerald-100 focus:ring-emerald-400 border border-emerald-200/60",
+        "bg-[#F7D9A8] text-[#5D4B32] hover:bg-[#EDD09C] focus:ring-[#95815A] border border-[#E4C99D]",
       outline:
-        "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:ring-emerald-500 hover:border-gray-400",
+        "border border-[#CBB28A] bg-[#FFF8EC] text-[#5D4B32] hover:bg-[#F7D9A8]/60 focus:ring-[#95815A] hover:border-[#95815A]",
       ghost:
-        "text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus:ring-gray-400",
+        "text-[#5D4B32] hover:bg-[#F7D9A8]/70 hover:text-[#453621] focus:ring-[#95815A]",
       danger:
-        "bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500 shadow-sm shadow-rose-600/20",
+        "bg-[#9E5A3E] text-[#FFF8EC] hover:bg-[#82472E] focus:ring-[#9E5A3E] shadow-subtle",
     };
 
     return (

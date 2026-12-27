@@ -1,27 +1,26 @@
 import React from "react";
 import Link from "next/link";
-import { UtensilsCrossed, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { HomePlateEmblem } from "@/components/brand/HomePlateLogo";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[75vh] flex items-center justify-center p-4">
-      <div className="text-center max-w-md bg-white rounded-3xl p-10 border border-gray-100 shadow-card">
-        <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto mb-4">
-          <UtensilsCrossed className="w-8 h-8" />
-        </div>
-        <h1 className="text-4xl font-black text-gray-950">404</h1>
-        <h2 className="text-lg font-bold text-gray-900 mt-2">
-          Dish or Page Not Found
+    <div className="min-h-[75vh] bg-[#FFE5B8] flex items-center justify-center p-4">
+      <div className="text-center max-w-md bg-[#FFF8EC] rounded-3xl p-10 border border-[#E4C99D] shadow-card">
+        <HomePlateEmblem size={110} className="mb-5" />
+        <h1 className="text-5xl font-playfair font-bold text-[#453621]">404</h1>
+        <h2 className="text-lg font-poppins font-semibold text-[#5D4B32] mt-2">
+          Delicacy or Page Not Found
         </h2>
-        <p className="text-xs text-gray-500 mt-1 mb-6 leading-relaxed">
-          The dish or page you are looking for may have been eaten or moved to a different kitchen.
+        <p className="text-xs font-lato text-[#7D6A4E] mt-1.5 mb-6 leading-relaxed">
+          The page you are looking for may have moved or is no longer available in the HomePlate pantry.
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/30 transition"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#95815A] hover:bg-[#7A6947] text-[#FFF8EC] font-poppins font-medium text-xs shadow-warm transition"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Back to Home Plate</span>
+          <span>Back to HomePlate</span>
         </Link>
       </div>
     </div>

@@ -1,4 +1,4 @@
-﻿import {
+import {
   Category,
   Food,
   Order,
@@ -75,7 +75,7 @@ class InMemoryStore {
     {
       id: "a0000000-0000-0000-0000-000000000001",
       email: "admin@homeplate.app",
-      full_name: "Home Plate Admin",
+      full_name: "HomePlate Admin",
       phone: "+91 98765 00001",
       role: "admin",
     },
@@ -344,7 +344,7 @@ class InMemoryStore {
       status: "pending",
       rating: 5.0,
       total_ratings: 0,
-      banner_url: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&auto=format&fit=crop&q=80",
+      banner_url: "/images/foods/kandi-podi.jpg",
       logo_url: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80",
       created_at: new Date().toISOString(),
     };

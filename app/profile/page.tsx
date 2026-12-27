@@ -66,55 +66,55 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50 py-10">
+    <div className="min-h-screen bg-[#FFE5B8] py-10">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-950">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#453621]">
             Account Profile & Addresses
           </h1>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-[#7D6A4E] mt-1">
             Manage your personal profile and saved delivery locations
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           {/* User Profile Card */}
-          <div className="md:col-span-5 bg-white rounded-3xl border border-gray-100 p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="md:col-span-5 bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] p-6 sm:p-8 shadow-sm space-y-6">
             <div className="text-center">
-              <div className="w-20 h-20 rounded-full bg-emerald-600 text-white font-extrabold text-2xl flex items-center justify-center mx-auto mb-3 shadow-md shadow-emerald-600/30">
+              <div className="w-20 h-20 rounded-full bg-[#95815A] text-white font-extrabold text-2xl flex items-center justify-center mx-auto mb-3 shadow-md shadow-[#95815A]/25">
                 {user?.full_name?.charAt(0) || "U"}
               </div>
-              <h2 className="text-lg font-bold text-gray-900">{user?.full_name}</h2>
-              <p className="text-xs text-gray-500">{user?.email}</p>
-              <span className="inline-block mt-2 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-800">
+              <h2 className="text-lg font-bold text-[#453621]">{user?.full_name}</h2>
+              <p className="text-xs text-[#7D6A4E]">{user?.email}</p>
+              <span className="inline-block mt-2 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#EEF2E8] text-[#4C603F]">
                 {user?.role} Account
               </span>
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-gray-100 text-xs">
-              <div className="flex items-center gap-3 text-gray-600">
-                <Mail className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="space-y-3 pt-4 border-t border-[#E4C99D] text-xs">
+              <div className="flex items-center gap-3 text-[#6E5A3E]">
+                <Mail className="w-4 h-4 text-[#5C6E4D] shrink-0" />
                 <span>{user?.email}</span>
               </div>
-              <div className="flex items-center gap-3 text-gray-600">
-                <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="flex items-center gap-3 text-[#6E5A3E]">
+                <Phone className="w-4 h-4 text-[#5C6E4D] shrink-0" />
                 <span>{user?.phone || "+91 98765 22001"}</span>
               </div>
-              <div className="flex items-center gap-3 text-gray-600">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Verified Home Plate Member</span>
+              <div className="flex items-center gap-3 text-[#6E5A3E]">
+                <ShieldCheck className="w-4 h-4 text-[#5C6E4D] shrink-0" />
+                <span>Verified HomePlate Member</span>
               </div>
             </div>
           </div>
 
           {/* Saved Addresses Section */}
-          <div className="md:col-span-7 bg-white rounded-3xl border border-gray-100 p-6 sm:p-8 shadow-sm space-y-5">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+          <div className="md:col-span-7 bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] p-6 sm:p-8 shadow-sm space-y-5">
+            <div className="flex items-center justify-between border-b border-[#E4C99D] pb-4">
               <div>
-                <h3 className="text-base font-bold text-gray-900">
+                <h3 className="text-base font-bold text-[#453621]">
                   Saved Delivery Addresses
                 </h3>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-[#7D6A4E]">
                   Quick select during checkout
                 </p>
               </div>
@@ -133,26 +133,26 @@ export default function ProfilePage() {
               {addresses.map((addr) => (
                 <div
                   key={addr.id}
-                  className="p-4 rounded-2xl border border-gray-100 bg-gray-50 flex items-start justify-between gap-3"
+                  className="p-4 rounded-2xl border border-[#E4C99D] bg-[#FFE5B8]/40 flex items-start justify-between gap-3"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="p-2 rounded-xl bg-white text-emerald-700 shadow-xs border border-gray-100 mt-0.5">
+                    <div className="p-2 rounded-xl bg-[#FFF8EC] text-[#4C603F] shadow-xs border border-[#E4C99D] mt-0.5">
                       <Home className="w-4 h-4" />
                     </div>
                     <div className="text-xs space-y-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-gray-900">{addr.label}</span>
-                        <span className="text-[11px] text-gray-400">({addr.name})</span>
+                        <span className="font-bold text-[#453621]">{addr.label}</span>
+                        <span className="text-[11px] text-[#95815A]">({addr.name})</span>
                       </div>
-                      <p className="text-gray-600">{addr.addressLine1}</p>
-                      <p className="text-gray-500">{addr.city} - {addr.pincode}</p>
-                      <p className="text-gray-400 text-[11px]">Phone: {addr.phone}</p>
+                      <p className="text-[#6E5A3E]">{addr.addressLine1}</p>
+                      <p className="text-[#7D6A4E]">{addr.city} - {addr.pincode}</p>
+                      <p className="text-[#95815A] text-[11px]">Phone: {addr.phone}</p>
                     </div>
                   </div>
 
                   <button
                     onClick={() => handleDeleteAddress(addr.id)}
-                    className="text-gray-400 hover:text-rose-600 transition p-1"
+                    className="text-[#95815A] hover:text-rose-600 transition p-1"
                     title="Delete address"
                   >
                     <Trash2 className="w-4 h-4" />

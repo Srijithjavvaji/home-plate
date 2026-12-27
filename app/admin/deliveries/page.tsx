@@ -123,7 +123,7 @@ export default function AdminDeliveriesPage() {
       case "serviceability_failed":
         return "bg-rose-500/20 text-rose-300 border-rose-500/40";
       case "requested":
-        return "bg-amber-500/20 text-amber-300 border-amber-500/40";
+        return "bg-[#FFE5B8]/650/20 text-amber-300 border-amber-500/40";
       case "assigned":
         return "bg-blue-500/20 text-blue-300 border-blue-500/40";
       case "arrived_pickup":
@@ -135,7 +135,7 @@ export default function AdminDeliveriesPage() {
       case "arrived_customer":
         return "bg-teal-500/20 text-teal-300 border-teal-500/40";
       case "delivered":
-        return "bg-emerald-500/20 text-emerald-300 border-emerald-500/40";
+        return "bg-[#EEF2E8]0/20 text-emerald-300 border-[#95815A]/40";
       case "cancelled":
         return "bg-slate-700 text-slate-400 border-slate-600";
       case "failed":
@@ -155,7 +155,7 @@ export default function AdminDeliveriesPage() {
               <h1 className="text-2xl font-extrabold text-white">
                 Logistics & Deliveries Oversight
               </h1>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#EEF2E8]0/20 text-emerald-300 border border-[#95815A]/30">
                 Partner: SHADOWFAX
               </span>
             </div>

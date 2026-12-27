@@ -115,7 +115,7 @@ export default function AdminFoodsPage() {
                         onClick={() => handleToggleFeatured(food)}
                         className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold transition ${
                           food.is_featured
-                            ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                            ? "bg-[#FFE5B8]/650/20 text-amber-300 border border-amber-500/30"
                             : "bg-slate-800 text-slate-500 border border-slate-700"
                         }`}
                       >

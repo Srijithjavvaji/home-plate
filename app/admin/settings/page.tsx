@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import { store } from "@/lib/data/store";
@@ -107,25 +107,25 @@ export default function AdminSettingsPage() {
   return (
     <div className="p-6 sm:p-10 max-w-7xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-extrabold text-gray-950 flex items-center gap-2">
-          <Settings className="w-6 h-6 text-orange-600" />
+        <h1 className="text-2xl font-extrabold text-[#453621] flex items-center gap-2">
+          <Settings className="w-6 h-6 text-[#95815A]" />
           <span>Platform Commissions & Financial Settings</span>
         </h1>
-        <p className="text-xs text-[#7c5946] mt-1">
+        <p className="text-xs text-[#7D6A4E] mt-1">
           Configure category-specific platform commissions, Hyderabad delivery pricing, and minimum order rules.
         </p>
       </div>
 
       <form onSubmit={handleSaveSettings} className="space-y-8">
         {/* Category-wise Commission Settings */}
-        <div className="bg-white rounded-3xl border border-orange-100 p-6 sm:p-8 shadow-sm space-y-6">
-          <div className="flex items-center gap-2 border-b border-gray-100 pb-3">
-            <Percent className="w-5 h-5 text-orange-600" />
-            <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wider">
+        <div className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="flex items-center gap-2 border-b border-[#E4C99D] pb-3">
+            <Percent className="w-5 h-5 text-[#95815A]" />
+            <h2 className="text-sm font-bold text-[#453621] uppercase tracking-wider">
               Category-Wise Marketplace Commission
             </h2>
           </div>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-[#7D6A4E]">
             Different commission percentages applied automatically upon successful delivery.
           </p>
 
@@ -133,19 +133,19 @@ export default function AdminSettingsPage() {
             {commissions.map((comm) => (
               <div
                 key={comm.category_id}
-                className="p-5 rounded-2xl bg-orange-50/50 border border-orange-100/80 space-y-3"
+                className="p-5 rounded-2xl bg-[#F7D9A8]/50 border border-[#E4C99D]/80 space-y-3"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-gray-900 truncate">
+                  <span className="text-xs font-bold text-[#453621] truncate">
                     {comm.category?.name || comm.category_id.replace("cat-", "").replace("-", " ")}
                   </span>
-                  <span className="text-xs font-extrabold text-orange-700 bg-orange-100 px-2 py-0.5 rounded-full">
+                  <span className="text-xs font-extrabold text-[#5D4B32] bg-[#F7D9A8] px-2 py-0.5 rounded-full">
                     {comm.commission_percentage}%
                   </span>
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-semibold text-[#7c5946] block mb-1">
+                  <label className="text-[11px] font-semibold text-[#7D6A4E] block mb-1">
                     Commission Rate (%):
                   </label>
                   <input
@@ -155,7 +155,7 @@ export default function AdminSettingsPage() {
                     max="100"
                     value={comm.commission_percentage}
                     onChange={(e) => handleCommissionChange(comm.category_id, parseFloat(e.target.value) || 0)}
-                    className="w-full bg-white border border-orange-200 rounded-xl px-3 py-2 text-xs font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="w-full bg-[#FFF8EC] border border-[#CBB28A] rounded-xl px-3 py-2 text-xs font-bold text-[#453621] focus:outline-none focus:ring-2 focus:ring-[#95815A]/20"
                   />
                 </div>
               </div>
@@ -164,76 +164,76 @@ export default function AdminSettingsPage() {
         </div>
 
         {/* Financial & Delivery Thresholds */}
-        <div className="bg-white rounded-3xl border border-orange-100 p-6 sm:p-8 shadow-sm space-y-6">
-          <div className="flex items-center gap-2 border-b border-gray-100 pb-3">
-            <Truck className="w-5 h-5 text-orange-600" />
-            <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wider">
+        <div className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="flex items-center gap-2 border-b border-[#E4C99D] pb-3">
+            <Truck className="w-5 h-5 text-[#95815A]" />
+            <h2 className="text-sm font-bold text-[#453621] uppercase tracking-wider">
               Order Rules & Delivery Logistics Pricing
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-800">Minimum Order Value (₹)</label>
+              <label className="text-xs font-bold text-[#5D4B32]">Minimum Order Value (₹)</label>
               <input
                 type="number"
                 min="0"
                 value={minOrderValue}
                 onChange={(e) => setMinOrderValue(parseFloat(e.target.value) || 0)}
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl p-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:border-orange-500"
+                className="w-full bg-[#FFE5B8]/40 border border-[#CBB28A] rounded-xl p-2.5 text-xs font-semibold focus:bg-[#FFF8EC] focus:outline-none focus:border-[#95815A]"
               />
-              <span className="text-[10px] text-gray-400">Enforced during cart checkout</span>
+              <span className="text-[10px] text-[#95815A]">Enforced during cart checkout</span>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-800">Free Delivery Threshold (₹)</label>
+              <label className="text-xs font-bold text-[#5D4B32]">Free Delivery Threshold (₹)</label>
               <input
                 type="number"
                 min="0"
                 value={freeDeliveryThreshold}
                 onChange={(e) => setFreeDeliveryThreshold(parseFloat(e.target.value) || 0)}
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl p-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:border-orange-500"
+                className="w-full bg-[#FFE5B8]/40 border border-[#CBB28A] rounded-xl p-2.5 text-xs font-semibold focus:bg-[#FFF8EC] focus:outline-none focus:border-[#95815A]"
               />
-              <span className="text-[10px] text-gray-400">Orders above this get free shipping</span>
+              <span className="text-[10px] text-[#95815A]">Orders above this get free shipping</span>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-800">Standard Delivery Fee (₹)</label>
+              <label className="text-xs font-bold text-[#5D4B32]">Standard Delivery Fee (₹)</label>
               <input
                 type="number"
                 min="0"
                 value={baseDeliveryFee}
                 onChange={(e) => setBaseDeliveryFee(parseFloat(e.target.value) || 0)}
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl p-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:border-orange-500"
+                className="w-full bg-[#FFE5B8]/40 border border-[#CBB28A] rounded-xl p-2.5 text-xs font-semibold focus:bg-[#FFF8EC] focus:outline-none focus:border-[#95815A]"
               />
-              <span className="text-[10px] text-gray-400">Base fee below free threshold</span>
+              <span className="text-[10px] text-[#95815A]">Base fee below free threshold</span>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-800">Platform Tax / GST (%)</label>
+              <label className="text-xs font-bold text-[#5D4B32]">Platform Tax / GST (%)</label>
               <input
                 type="number"
                 step="0.1"
                 min="0"
                 value={taxPercentage}
                 onChange={(e) => setTaxPercentage(parseFloat(e.target.value) || 0)}
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl p-2.5 text-xs font-semibold focus:bg-white focus:outline-none focus:border-orange-500"
+                className="w-full bg-[#FFE5B8]/40 border border-[#CBB28A] rounded-xl p-2.5 text-xs font-semibold focus:bg-[#FFF8EC] focus:outline-none focus:border-[#95815A]"
               />
-              <span className="text-[10px] text-gray-400">Food tax configuration</span>
+              <span className="text-[10px] text-[#95815A]">Food tax configuration</span>
             </div>
           </div>
 
           <div className="pt-2">
-            <label className="text-xs font-bold text-gray-800 block mb-1">
+            <label className="text-xs font-bold text-[#5D4B32] block mb-1">
               Active Hyderabad Service PIN Codes (Comma Separated)
             </label>
             <textarea
               rows={3}
               value={pincodes}
               onChange={(e) => setPincodes(e.target.value)}
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-xs font-mono focus:bg-white focus:outline-none focus:border-orange-500"
+              className="w-full bg-[#FFE5B8]/40 border border-[#CBB28A] rounded-xl p-3 text-xs font-mono focus:bg-[#FFF8EC] focus:outline-none focus:border-[#95815A]"
             />
-            <span className="text-[10px] text-gray-400">Validated against pickup and drop addresses</span>
+            <span className="text-[10px] text-[#95815A]">Validated against pickup and drop addresses</span>
           </div>
         </div>
 
@@ -242,7 +242,7 @@ export default function AdminSettingsPage() {
           <button
             type="submit"
             disabled={isSaving}
-            className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-md shadow-orange-600/30 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+            className="flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-[#95815A] hover:bg-[#7A6947] text-white font-bold text-sm shadow-md shadow-[#95815A]/25 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
             <span>{isSaving ? "Saving Settings..." : "Save Platform Settings"}</span>

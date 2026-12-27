@@ -34,18 +34,18 @@ export default function OrdersHistoryPage() {
   }, [user]);
 
   return (
-    <div className="min-h-screen bg-[#fffdfa] py-10">
+    <div className="min-h-screen bg-[#FFE5B8] py-10">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-700 bg-orange-100/80 px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#5D4B32] bg-[#F7D9A8] px-2.5 py-0.5 rounded-full">
               Order History
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#26140e] mt-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#453621] mt-1">
             My Orders
           </h1>
-          <p className="text-xs text-stone-500 mt-1">
+          <p className="text-xs text-[#7D6A4E] mt-1">
             Track active Hyderabad home deliveries and view past homemade orders
           </p>
         </div>
@@ -53,7 +53,7 @@ export default function OrdersHistoryPage() {
         {isLoading ? (
           <div className="space-y-4">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="bg-white rounded-3xl p-6 border border-orange-100 space-y-3">
+              <div key={i} className="bg-[#FFF8EC] rounded-3xl p-6 border border-[#E4C99D] space-y-3">
                 <Skeleton className="h-6 w-48" />
                 <Skeleton className="h-4 w-32" />
                 <Skeleton className="h-12 w-full rounded-xl" />
@@ -67,12 +67,12 @@ export default function OrdersHistoryPage() {
               return (
                 <div
                   key={order.id}
-                  className="bg-white rounded-3xl border border-orange-100 p-6 shadow-sm hover:shadow-md transition-all"
+                  className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] p-6 shadow-sm hover:shadow-md transition-all"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-orange-100 gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E4C99D] gap-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-extrabold text-sm text-[#26140e]">
+                        <span className="font-extrabold text-sm text-[#453621]">
                           {order.order_number}
                         </span>
                         <span
@@ -81,42 +81,42 @@ export default function OrdersHistoryPage() {
                           {statusInfo.label}
                         </span>
                         {order.delivery_slot && (
-                          <span className="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 capitalize">
+                          <span className="text-[10px] font-bold text-amber-800 bg-[#FFE5B8]/65 px-2 py-0.5 rounded-full border border-[#DFC086] capitalize">
                             {order.delivery_slot.replace(/_/g, " ")}
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-stone-400 mt-0.5">
+                      <p className="text-[11px] text-[#95815A] mt-0.5">
                         Placed on {formatDate(order.created_at)}
                       </p>
                     </div>
 
                     <div className="text-left sm:text-right">
-                      <p className="text-base font-extrabold text-orange-600">
+                      <p className="text-base font-extrabold text-[#95815A]">
                         {formatPrice(order.total_amount)}
                       </p>
-                      <span className="text-[11px] text-stone-500 uppercase font-semibold">
+                      <span className="text-[11px] text-[#7D6A4E] uppercase font-semibold">
                         {order.payment_method === "razorpay" ? "Razorpay Paid" : "COD"}
                       </span>
                     </div>
                   </div>
 
                   {/* Items Summary */}
-                  <div className="py-4 space-y-1.5 text-xs text-stone-600">
+                  <div className="py-4 space-y-1.5 text-xs text-[#6E5A3E]">
                     {order.items?.map((item) => (
                       <div key={item.id} className="flex justify-between">
-                        <span className="font-medium text-stone-800">
+                        <span className="font-medium text-[#5D4B32]">
                           {item.quantity}x {item.food_name}
                         </span>
-                        <span className="font-semibold text-stone-900">{formatPrice(item.total_price)}</span>
+                        <span className="font-semibold text-[#453621]">{formatPrice(item.total_price)}</span>
                       </div>
                     ))}
                   </div>
 
                   {/* Actions Bar */}
-                  <div className="pt-4 border-t border-orange-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex items-center gap-1.5 text-xs text-stone-500">
-                      <MapPin className="w-3.5 h-3.5 text-orange-600 shrink-0" />
+                  <div className="pt-4 border-t border-[#E4C99D] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-center gap-1.5 text-xs text-[#7D6A4E]">
+                      <MapPin className="w-3.5 h-3.5 text-[#95815A] shrink-0" />
                       <span className="truncate max-w-sm">
                         {order.delivery_address?.address_line1}, {order.delivery_address?.city}
                       </span>
@@ -124,7 +124,7 @@ export default function OrdersHistoryPage() {
 
                     <Link
                       href={`/orders/${order.id}`}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-orange-50 hover:bg-orange-600 text-orange-700 hover:text-white font-bold text-xs transition shadow-sm"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#F7D9A8]/70 hover:bg-[#95815A] text-[#5D4B32] hover:text-white font-bold text-xs transition shadow-sm"
                     >
                       <span>Track Order & Delivery OTP</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -135,17 +135,17 @@ export default function OrdersHistoryPage() {
             })}
           </div>
         ) : (
-          <div className="bg-white rounded-3xl border border-orange-100 p-12 text-center space-y-4">
-            <div className="w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mx-auto">
+          <div className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] p-12 text-center space-y-4">
+            <div className="w-16 h-16 rounded-2xl bg-[#F7D9A8]/70 text-[#95815A] flex items-center justify-center mx-auto">
               <ShoppingBag className="w-8 h-8" />
             </div>
-            <h3 className="text-lg font-bold text-[#26140e]">No Orders Yet</h3>
-            <p className="text-xs text-stone-500 max-w-sm mx-auto">
+            <h3 className="text-lg font-bold text-[#453621]">No Orders Yet</h3>
+            <p className="text-xs text-[#7D6A4E] max-w-sm mx-auto">
               Explore authentic homemade sweets, snacks, pickles, and podis crafted with love by Hyderabad home cooks.
             </p>
             <Link
               href="/foods"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-md shadow-orange-600/30 transition"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#95815A] hover:bg-[#7A6947] text-white font-bold text-xs shadow-md shadow-[#95815A]/25 transition"
             >
               <span>Explore Foods</span>
               <ArrowRight className="w-4 h-4" />

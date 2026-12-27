@@ -47,25 +47,25 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#fffdfa]">
-      <div className="max-w-md w-full space-y-6 bg-white p-7 sm:p-9 rounded-3xl border border-orange-100 shadow-card">
+    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#FFE5B8]">
+      <div className="max-w-md w-full space-y-6 bg-[#FFF8EC] p-7 sm:p-9 rounded-3xl border border-[#E4C99D] shadow-card">
         {/* Header */}
         <div className="text-center">
           <Link href="/" className="inline-block">
-            <div className="w-13 h-13 rounded-2xl bg-orange-600 flex items-center justify-center text-white mx-auto shadow-md shadow-orange-600/30 mb-3 hover:scale-105 transition-transform">
+            <div className="w-13 h-13 rounded-2xl bg-[#95815A] flex items-center justify-center text-white mx-auto shadow-md shadow-[#95815A]/25 mb-3 hover:scale-105 transition-transform">
               <UtensilsCrossed className="w-7 h-7" />
             </div>
           </Link>
-          <h1 className="text-2xl font-extrabold text-[#26140e] tracking-tight">
+          <h1 className="text-2xl font-extrabold text-[#453621] tracking-tight">
             Reset Your Password
           </h1>
-          <p className="text-xs text-stone-500 mt-1">
-            Choose your preferred recovery method to restore access to Home Plate
+          <p className="text-xs text-[#7D6A4E] mt-1">
+            Choose your preferred recovery method to restore access to HomePlate
           </p>
         </div>
 
         {/* Method Switcher */}
-        <div className="flex rounded-xl bg-stone-100 p-1 text-xs font-bold">
+        <div className="flex rounded-xl bg-[#F7D9A8]/65 p-1 text-xs font-bold">
           <button
             type="button"
             onClick={() => {
@@ -73,7 +73,7 @@ export default function ForgotPasswordPage() {
               setIsSubmitted(false);
             }}
             className={`flex-1 py-2 rounded-lg transition ${
-              method === "email" ? "bg-white text-orange-700 shadow-sm" : "text-stone-500 hover:text-stone-800"
+              method === "email" ? "bg-[#FFF8EC] text-[#5D4B32] shadow-sm" : "text-[#7D6A4E] hover:text-[#5D4B32]"
             }`}
           >
             Email Recovery Link
@@ -85,7 +85,7 @@ export default function ForgotPasswordPage() {
               setIsSubmitted(false);
             }}
             className={`flex-1 py-2 rounded-lg transition ${
-              method === "phone" ? "bg-white text-orange-700 shadow-sm" : "text-stone-500 hover:text-stone-800"
+              method === "phone" ? "bg-[#FFF8EC] text-[#5D4B32] shadow-sm" : "text-[#7D6A4E] hover:text-[#5D4B32]"
             }`}
           >
             Mobile SMS OTP
@@ -94,14 +94,14 @@ export default function ForgotPasswordPage() {
 
         {isSubmitted ? (
           <div className="text-center py-4 space-y-4">
-            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
+            <div className="w-14 h-14 rounded-full bg-[#E3EBD8] text-[#5C6E4D] flex items-center justify-center mx-auto shadow-sm">
               <CheckCircle2 className="w-7 h-7" />
             </div>
             <div className="space-y-1">
-              <h2 className="text-base font-bold text-stone-900">
+              <h2 className="text-base font-bold text-[#453621]">
                 {method === "email" ? "Reset Link Dispatched" : "SMS Code Dispatched"}
               </h2>
-              <p className="text-xs text-stone-600 max-w-xs mx-auto">
+              <p className="text-xs text-[#6E5A3E] max-w-xs mx-auto">
                 {method === "email"
                   ? `We sent password reset instructions to ${email}. Follow the email link to proceed.`
                   : `We sent a 4-digit verification code to ${phone}. (Demo code: 1234)`}
@@ -111,7 +111,7 @@ export default function ForgotPasswordPage() {
             <div className="pt-2">
               <Link
                 href="/reset-password"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold transition shadow-md"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#95815A] hover:bg-[#7A6947] text-white rounded-xl text-xs font-bold transition shadow-md"
               >
                 <span>Enter Reset Code & Choose New Password</span>
                 <ArrowRight className="w-4 h-4" />
@@ -128,7 +128,7 @@ export default function ForgotPasswordPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                leftIcon={<Mail className="w-4 h-4 text-stone-400" />}
+                leftIcon={<Mail className="w-4 h-4 text-[#95815A]" />}
               />
             ) : (
               <Input
@@ -138,7 +138,7 @@ export default function ForgotPasswordPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="9876543210"
-                leftIcon={<Phone className="w-4 h-4 text-stone-400" />}
+                leftIcon={<Phone className="w-4 h-4 text-[#95815A]" />}
                 helperText="We will send a 4-digit code to this number"
               />
             )}
@@ -146,7 +146,7 @@ export default function ForgotPasswordPage() {
             <Button
               type="submit"
               isLoading={isLoading}
-              className="w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl shadow-md shadow-orange-600/20"
+              className="w-full py-3 bg-[#95815A] hover:bg-[#7A6947] text-white font-bold rounded-xl shadow-md shadow-orange-600/20"
             >
               Send Password Reset Code
               <ArrowRight className="w-4 h-4 ml-1.5" />
@@ -155,7 +155,7 @@ export default function ForgotPasswordPage() {
             <div className="text-center pt-2">
               <Link
                 href="/login"
-                className="inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-stone-900 font-semibold transition"
+                className="inline-flex items-center gap-1.5 text-xs text-[#7D6A4E] hover:text-[#453621] font-semibold transition"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to Login</span>

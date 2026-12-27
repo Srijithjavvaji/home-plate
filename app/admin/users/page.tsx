@@ -42,7 +42,7 @@ export default function AdminUsersPage() {
               User & Role Management
             </h1>
             <p className="text-xs text-slate-400 mt-0.5">
-              Customer, seller, and administrator accounts registered on Home Plate.
+              Customer, seller, and administrator accounts registered on HomePlate.
             </p>
           </div>
 
@@ -96,7 +96,7 @@ export default function AdminUsersPage() {
                           user.role === "admin"
                             ? "bg-purple-500/20 text-purple-300 border border-purple-500/30"
                             : user.role === "seller"
-                            ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                            ? "bg-[#EEF2E8]0/20 text-emerald-300 border border-[#95815A]/30"
                             : "bg-slate-800 text-slate-300 border border-slate-700"
                         }`}
                       >

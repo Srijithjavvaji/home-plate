@@ -5,65 +5,69 @@ export const WhyChooseUs: React.FC = () => {
   const perks = [
     {
       icon: Leaf,
-      title: "No Palm Oil or MSG",
-      desc: "Our cooks use cold-pressed groundnut/sesame oils and homemade cow ghee, never reused commercial frying fats.",
+      title: "Cold-Pressed Oils & Pure Ghee",
+      desc: "Our home cooks use cold-pressed groundnut and gingelly oils plus pure desi cow ghee — never palm oil or reused fats.",
     },
     {
       icon: Sparkles,
-      title: "Small Batch Preparation",
-      desc: "Food is made in small domestic utensils, maintaining genuine home flavor, texture, and nutritional vitality.",
+      title: "Small Batch Craftsmanship",
+      desc: "Every batch of murukku, pickle, podi, and laddu is prepared fresh in domestic utensils for genuine flavor and aroma.",
     },
     {
       icon: Users,
-      title: "Empowering Local Families",
-      desc: "85% of order value goes directly to home cooks, supporting passionate homemakers and micro-entrepreneurs.",
+      title: "Empowering Homemakers",
+      desc: "85% of order value goes directly to talented homemakers, mothers, and home-based culinary artisans.",
     },
     {
       icon: ShieldCheck,
-      title: "Strict Quality Audits",
-      desc: "Regular kitchen spot checks, water purity verification, and mandatory FSSAI food safety registrations.",
+      title: "Verified Kitchen Hygiene",
+      desc: "Strict hygiene inspections, water purity checks, and mandatory FSSAI registrations for every approved kitchen.",
     },
     {
       icon: Heart,
-      title: "Clean Grandmother Recipes",
-      desc: "Time-tested recipes handed down over generations that you simply cannot find in commercial restaurants.",
+      title: "Heirloom Family Recipes",
+      desc: "Time-tested recipes passed down through generations — authentic tastes rarely found in commercial stores.",
     },
     {
       icon: CheckCircle2,
-      title: "Fresh Customizations",
-      desc: "Need less spice or diabetic-friendly millet alternatives? Home cooks prepare meals according to your dietary needs.",
+      title: "Wholesome & Honest",
+      desc: "Zero artificial colors, chemical preservatives, or MSG — just real spices, millets, lentils, and natural jaggery.",
     },
   ];
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-[#F7D9A8] border-b border-[#E4C99D]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
-            The Home Plate Difference
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <span className="inline-block text-[10px] font-poppins font-semibold uppercase tracking-[0.16em] text-[#5D4B32] bg-[#FFF8EC] border border-[#E4C99D] px-3.5 py-1 rounded-full">
+            The HomePlate Promise
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-950 mt-3">
-            Why Choose Home Plate?
+          <h2 className="text-3xl sm:text-4xl font-playfair font-bold text-[#453621] mt-3">
+            Why Choose HomePlate?
           </h2>
-          <p className="text-sm text-gray-500 mt-2 leading-relaxed">
-            We are not another dark kitchen or restaurant aggregator. We are a family of home cooks bringing pure, soulful food to your dining table.
+          <p className="text-sm font-lato text-[#5D4B32]/85 mt-2 leading-relaxed">
+            A warm, trustworthy marketplace celebrating pure homemade food — fresh, flavorful, and organic.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {perks.map((perk, i) => {
             const Icon = perk.icon;
             return (
               <div
                 key={i}
-                className="flex gap-4 p-6 rounded-3xl bg-gray-50/70 border border-gray-100/90 hover:bg-emerald-50/40 hover:border-emerald-200 transition-all duration-300"
+                className="flex gap-4 p-6 rounded-3xl bg-[#FFF8EC] border border-[#E4C99D] hover:border-[#95815A] hover:shadow-card transition-all duration-300"
               >
-                <div className="w-12 h-12 rounded-2xl bg-white text-emerald-700 flex items-center justify-center shrink-0 shadow-sm border border-gray-100">
-                  <Icon className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-2xl bg-[#FFE5B8] text-[#95815A] flex items-center justify-center shrink-0 border border-[#E4C99D]">
+                  <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-gray-900 mb-1.5">{perk.title}</h3>
-                  <p className="text-xs text-gray-600 leading-relaxed">{perk.desc}</p>
+                  <h3 className="text-base font-poppins font-semibold text-[#453621] mb-1.5">
+                    {perk.title}
+                  </h3>
+                  <p className="text-xs font-lato text-[#7D6A4E] leading-relaxed">
+                    {perk.desc}
+                  </p>
                 </div>
               </div>
             );

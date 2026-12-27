@@ -15,9 +15,9 @@ export const VegBadge: React.FC<VegBadgeProps> = ({ isVeg, className, size = "md
     <div
       title={isVeg ? "Vegetarian" : "Non-Vegetarian"}
       className={cn(
-        "inline-flex items-center justify-center rounded-sm border shrink-0 bg-white",
+        "inline-flex items-center justify-center rounded-sm border shrink-0 bg-[#FFF8EC]",
         containerSize,
-        isVeg ? "border-emerald-600" : "border-amber-800",
+        isVeg ? "border-[#5C6E4D]" : "border-[#8E4A31]",
         className
       )}
     >
@@ -25,7 +25,7 @@ export const VegBadge: React.FC<VegBadgeProps> = ({ isVeg, className, size = "md
         className={cn(
           "rounded-full",
           dotSize,
-          isVeg ? "bg-emerald-600" : "bg-amber-800"
+          isVeg ? "bg-[#5C6E4D]" : "bg-[#8E4A31]"
         )}
       />
     </div>

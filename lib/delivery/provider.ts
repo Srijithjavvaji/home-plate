@@ -1,5 +1,5 @@
 // ==============================================================================
-// HOME PLATE - Delivery Provider Factory
+// HOMEPLATE - Delivery Provider Factory
 // Enables clean switching and extensibility between logistics partners
 // ==============================================================================
 

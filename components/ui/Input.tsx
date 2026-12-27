@@ -18,14 +18,14 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5"
+            className="block text-xs font-poppins font-semibold text-[#5D4B32] uppercase tracking-wider mb-1.5"
           >
             {label}
           </label>
         )}
         <div className="relative flex items-center">
           {leftIcon && (
-            <div className="absolute left-3.5 text-gray-400 pointer-events-none flex items-center">
+            <div className="absolute left-3.5 text-[#95815A] pointer-events-none flex items-center">
               {leftIcon}
             </div>
           )}
@@ -33,23 +33,23 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             ref={ref}
             className={cn(
-              "w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:bg-gray-50",
+              "w-full rounded-xl border border-[#CBB28A] bg-[#FFF8EC] px-3.5 py-2.5 text-sm text-[#5D4B32] placeholder:text-[#B8A582] transition-colors focus:border-[#95815A] focus:outline-none focus:ring-2 focus:ring-[#95815A]/25 disabled:cursor-not-allowed disabled:bg-[#F7D9A8]/50",
               leftIcon && "pl-10",
               rightIcon && "pr-10",
-              error && "border-rose-500 focus:border-rose-500 focus:ring-rose-500/20",
+              error && "border-[#9E5A3E] focus:border-[#9E5A3E] focus:ring-[#9E5A3E]/20",
               className
             )}
             {...props}
           />
           {rightIcon && (
-            <div className="absolute right-3.5 text-gray-400 pointer-events-none flex items-center">
+            <div className="absolute right-3.5 text-[#95815A] pointer-events-none flex items-center">
               {rightIcon}
             </div>
           )}
         </div>
-        {error && <p className="mt-1 text-xs text-rose-600 font-medium">{error}</p>}
+        {error && <p className="mt-1 text-xs text-[#9E5A3E] font-medium">{error}</p>}
         {helperText && !error && (
-          <p className="mt-1 text-xs text-gray-500">{helperText}</p>
+          <p className="mt-1 text-xs text-[#7D6A4E]">{helperText}</p>
         )}
       </div>
     );

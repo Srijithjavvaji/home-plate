@@ -33,7 +33,7 @@ export const DeliveryTrackingMap: React.FC<DeliveryTrackingMapProps> = ({
       case "assigned":
         return { label: "Rider Assigned", bg: "bg-blue-50 text-blue-700 border-blue-200" };
       case "arrived_pickup":
-        return { label: "Rider at Kitchen", bg: "bg-amber-50 text-amber-700 border-amber-200" };
+        return { label: "Rider at Kitchen", bg: "bg-[#FFE5B8]/65 text-amber-700 border-[#DFC086]" };
       case "picked_up":
         return { label: "Picked Up by Courier", bg: "bg-indigo-50 text-indigo-700 border-indigo-200" };
       case "out_for_delivery":
@@ -41,15 +41,15 @@ export const DeliveryTrackingMap: React.FC<DeliveryTrackingMapProps> = ({
       case "arrived_customer":
         return { label: "Rider at Doorstep", bg: "bg-teal-50 text-teal-700 border-teal-200" };
       case "delivered":
-        return { label: "Successfully Delivered", bg: "bg-emerald-50 text-emerald-700 border-emerald-200" };
+        return { label: "Successfully Delivered", bg: "bg-[#EEF2E8] text-[#4C603F] border-[#C6D2B8]" };
       case "failed":
       case "serviceability_failed":
         return { label: "Delivery Exception", bg: "bg-rose-50 text-rose-700 border-rose-200" };
       case "cancelled":
-        return { label: "Delivery Cancelled", bg: "bg-gray-100 text-gray-700 border-gray-300" };
+        return { label: "Delivery Cancelled", bg: "bg-[#F7D9A8]/65 text-[#5D4B32] border-[#CBB28A]" };
       case "requested":
       default:
-        return { label: "Courier Dispatch Requested", bg: "bg-amber-50 text-amber-700 border-amber-200" };
+        return { label: "Courier Dispatch Requested", bg: "bg-[#FFE5B8]/65 text-amber-700 border-[#DFC086]" };
     }
   };
 
@@ -74,21 +74,21 @@ export const DeliveryTrackingMap: React.FC<DeliveryTrackingMapProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-sm">
+    <div className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] overflow-hidden shadow-sm">
       {/* Header bar */}
-      <div className="p-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-gray-50/50 to-white">
+      <div className="p-6 border-b border-[#E4C99D] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-gray-50/50 to-white">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#4C603F] bg-[#EEF2E8] px-2.5 py-1 rounded-full">
               Logistics Provider: {delivery?.provider ? delivery.provider.toUpperCase() : "SHADOWFAX HYPERLOCAL"}
             </span>
             <span className={`text-xs font-bold px-3 py-1 rounded-full border ${badge.bg}`}>
               {badge.label}
             </span>
           </div>
-          <h3 className="text-lg font-bold text-gray-900 mt-2 flex items-center gap-2">
+          <h3 className="text-lg font-bold text-[#453621] mt-2 flex items-center gap-2">
             <span>Live Hyperlocal Delivery Route</span>
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <ShieldCheck className="w-4 h-4 text-[#5C6E4D]" />
           </h3>
         </div>
 
@@ -96,7 +96,7 @@ export const DeliveryTrackingMap: React.FC<DeliveryTrackingMapProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={copyTrackingId}
-              className="text-xs font-semibold px-3 py-1.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 transition text-gray-700"
+              className="text-xs font-semibold px-3 py-1.5 rounded-xl border border-[#CBB28A] bg-[#FFF8EC] hover:bg-[#FFE5B8]/40 transition text-[#5D4B32]"
               title="Click to copy tracking ID"
             >
               {copied ? "Copied!" : `Tracking ID: ${delivery.tracking_id}`}
@@ -163,7 +163,7 @@ export const DeliveryTrackingMap: React.FC<DeliveryTrackingMapProps> = ({
 
           {/* Waypoint 1: Kitchen Pickup Point */}
           <div className="absolute top-1/2 left-4 sm:left-12 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center group">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 border-2 border-emerald-400">
+            <div className="w-10 h-10 rounded-2xl bg-[#95815A] text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 border-2 border-emerald-400">
               <Store className="w-5 h-5" />
             </div>
             <span className="text-[11px] font-bold text-white mt-2">Kitchen</span>
@@ -195,7 +195,7 @@ export const DeliveryTrackingMap: React.FC<DeliveryTrackingMapProps> = ({
             <div
               className={`w-10 h-10 rounded-2xl flex items-center justify-center shadow-lg border-2 ${
                 delivery?.status === "delivered"
-                  ? "bg-emerald-600 text-white border-emerald-400 shadow-emerald-500/30"
+                  ? "bg-[#95815A] text-white border-emerald-400 shadow-emerald-500/30"
                   : "bg-slate-800 text-slate-300 border-slate-700"
               }`}
             >
@@ -229,36 +229,36 @@ export const DeliveryTrackingMap: React.FC<DeliveryTrackingMapProps> = ({
       </div>
 
       {/* Address & Logistics Cards Grid */}
-      <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50/50">
+      <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#FFE5B8]">
         {/* Pickup Details */}
-        <div className="p-4 rounded-2xl bg-white border border-gray-100 text-xs space-y-1">
-          <div className="flex items-center gap-1.5 text-gray-500 font-bold uppercase tracking-wider text-[10px]">
-            <Store className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="p-4 rounded-2xl bg-[#FFF8EC] border border-[#E4C99D] text-xs space-y-1">
+          <div className="flex items-center gap-1.5 text-[#7D6A4E] font-bold uppercase tracking-wider text-[10px]">
+            <Store className="w-3.5 h-3.5 text-[#5C6E4D]" />
             <span>Pickup Point (Kitchen)</span>
           </div>
-          <p className="font-bold text-gray-900 text-sm pt-1">
-            {delivery?.pickup_address || "Home Plate Certified Home Kitchen"}
+          <p className="font-bold text-[#453621] text-sm pt-1">
+            {delivery?.pickup_address || "HomePlate Certified Home Kitchen"}
           </p>
-          <p className="text-gray-500">PIN: {delivery?.pickup_pincode || "500081"}</p>
+          <p className="text-[#7D6A4E]">PIN: {delivery?.pickup_pincode || "500081"}</p>
           {delivery?.actual_pickup_at && (
-            <p className="text-emerald-700 font-semibold text-[11px] pt-1">
+            <p className="text-[#4C603F] font-semibold text-[11px] pt-1">
               Collected at: {new Date(delivery.actual_pickup_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
             </p>
           )}
         </div>
 
         {/* Drop Details */}
-        <div className="p-4 rounded-2xl bg-white border border-gray-100 text-xs space-y-1">
-          <div className="flex items-center gap-1.5 text-gray-500 font-bold uppercase tracking-wider text-[10px]">
+        <div className="p-4 rounded-2xl bg-[#FFF8EC] border border-[#E4C99D] text-xs space-y-1">
+          <div className="flex items-center gap-1.5 text-[#7D6A4E] font-bold uppercase tracking-wider text-[10px]">
             <MapPin className="w-3.5 h-3.5 text-purple-600" />
             <span>Delivery Point (Customer)</span>
           </div>
-          <p className="font-bold text-gray-900 text-sm pt-1">
+          <p className="font-bold text-[#453621] text-sm pt-1">
             {delivery?.drop_address || "Customer Delivery Address"}
           </p>
-          <p className="text-gray-500">PIN: {delivery?.drop_pincode || "500081"}</p>
+          <p className="text-[#7D6A4E]">PIN: {delivery?.drop_pincode || "500081"}</p>
           {delivery?.actual_delivery_at && (
-            <p className="text-emerald-700 font-semibold text-[11px] pt-1">
+            <p className="text-[#4C603F] font-semibold text-[11px] pt-1">
               Delivered at: {new Date(delivery.actual_delivery_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
             </p>
           )}

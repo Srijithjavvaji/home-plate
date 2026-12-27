@@ -63,14 +63,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             key={t.id}
             className={`pointer-events-auto flex items-start gap-3 p-4 rounded-xl shadow-xl border backdrop-blur-md transition-all duration-300 transform translate-y-0 ${
               t.type === "success"
-                ? "bg-white/95 border-emerald-300 text-emerald-950"
+                ? "bg-[#FFF8EC]/95 border-emerald-300 text-emerald-950"
                 : t.type === "error"
-                ? "bg-white/95 border-rose-300 text-rose-950"
-                : "bg-white/95 border-blue-300 text-blue-950"
+                ? "bg-[#FFF8EC]/95 border-rose-300 text-rose-950"
+                : "bg-[#FFF8EC]/95 border-blue-300 text-blue-950"
             }`}
           >
             {t.type === "success" && (
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-[#5C6E4D] shrink-0 mt-0.5" />
             )}
             {t.type === "error" && (
               <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
@@ -81,12 +81,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             <div className="flex-1 min-w-0">
               <p className="font-semibold text-sm leading-tight">{t.title}</p>
               {t.description && (
-                <p className="text-xs text-gray-600 mt-1">{t.description}</p>
+                <p className="text-xs text-[#6E5A3E] mt-1">{t.description}</p>
               )}
             </div>
             <button
               onClick={() => removeToast(t.id)}
-              className="text-gray-400 hover:text-gray-700 transition"
+              className="text-[#95815A] hover:text-[#5D4B32] transition"
               aria-label="Close notification"
             >
               <X className="w-4 h-4" />
