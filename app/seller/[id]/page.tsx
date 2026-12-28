@@ -1,13 +1,63 @@
 import React from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { store } from "@/lib/data/store";
 import { FoodCard } from "@/components/food/FoodCard";
 import { Star, ShieldCheck, MapPin, Phone, ChefHat, ArrowLeft, Clock } from "lucide-react";
+import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 interface SellerPageProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({ params }: SellerPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const seller = await store.getSellerById(id);
+
+  if (!seller) {
+    return {
+      title: "Home Kitchen Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const canonicalPath = `/seller/${encodeURIComponent(seller.id)}`;
+  const description = seller.description.slice(0, 160);
+  const rawImage = seller.banner_url || "/images/foods/kandi-podi.jpg";
+  const imageUrl = rawImage.startsWith("http") ? rawImage : absoluteUrl(rawImage);
+
+  return {
+    title: `${seller.kitchen_name} — ${seller.city} Home Kitchen`,
+    description,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    ...(seller.status !== "approved"
+      ? { robots: { index: false, follow: false } }
+      : {}),
+    openGraph: {
+      type: "website",
+      locale: "en_IN",
+      url: `${SITE_URL}${canonicalPath}`,
+      siteName: SITE_NAME,
+      title: `${seller.kitchen_name} | ${SITE_NAME}`,
+      description,
+      images: [
+        {
+          url: imageUrl,
+          alt: `${seller.kitchen_name} — verified home kitchen on ${SITE_NAME}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${seller.kitchen_name} | ${SITE_NAME}`,
+      description,
+      images: [imageUrl],
+    },
+  };
 }
 
 export default async function SellerProfilePage({ params }: SellerPageProps) {
@@ -24,18 +74,18 @@ export default async function SellerProfilePage({ params }: SellerPageProps) {
     <div className="min-h-screen bg-[#FFE5B8] py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Link
-          href="/#top-cooks"
+          href="/foods"
           className="inline-flex items-center gap-1.5 text-xs font-poppins font-semibold text-[#5D4B32] hover:text-[#453621] transition mb-6"
         >
           <ArrowLeft className="w-4 h-4 text-[#95815A]" />
-          <span>Back to Top Home Cooks</span>
+          <span>Back to Homemade Pantry</span>
         </Link>
 
         <div className="bg-[#FFF8EC] rounded-3xl border border-[#E4C99D] overflow-hidden shadow-card mb-10">
           <div className="relative h-48 sm:h-64 w-full bg-[#F7D9A8]">
             <Image
               src={seller.banner_url || "/images/foods/kandi-podi.jpg"}
-              alt={seller.kitchen_name}
+              alt={`${seller.kitchen_name} homemade food banner`}
               fill
               priority
               className="object-cover"
@@ -47,7 +97,7 @@ export default async function SellerProfilePage({ params }: SellerPageProps) {
             <div className="relative -mt-16 sm:-mt-20 mb-4 w-24 h-24 sm:w-28 sm:h-28 rounded-3xl overflow-hidden border-4 border-[#FFF8EC] shadow-elevated bg-[#FFE5B8]">
               <Image
                 src={seller.logo_url || "/images/homeplate-logo.png"}
-                alt={seller.kitchen_name}
+                alt={`${seller.kitchen_name} logo`}
                 fill
                 className="object-cover"
               />

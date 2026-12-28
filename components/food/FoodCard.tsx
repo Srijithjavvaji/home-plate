@@ -51,7 +51,7 @@ export const FoodCard: React.FC<FoodCardProps> = ({ food }) => {
   return (
     <div className="group relative flex flex-col bg-[#FFF8EC] rounded-2xl border border-[#E4C99D] shadow-subtle hover:shadow-card hover:border-[#CBB28A] hover:-translate-y-1 transition-all duration-300 overflow-hidden">
       {/* Food Image Container */}
-      <Link href={`/foods/${food.id}`} className="relative h-48 w-full overflow-hidden bg-[#F7D9A8]">
+      <Link href={`/foods/${food.slug || food.id}`} className="relative h-48 w-full overflow-hidden bg-[#F7D9A8]">
         <Image
           src={food.image_url}
           alt={food.name}
@@ -116,7 +116,7 @@ export const FoodCard: React.FC<FoodCardProps> = ({ food }) => {
           </Link>
         )}
 
-        <Link href={`/foods/${food.id}`} className="group-hover:text-[#95815A] transition">
+        <Link href={`/foods/${food.slug || food.id}`} className="group-hover:text-[#95815A] transition">
           <h3 className="font-poppins font-semibold text-[#453621] text-sm sm:text-base line-clamp-1 leading-snug product-name">
             {food.name}
           </h3>

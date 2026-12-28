@@ -34,9 +34,9 @@ export const Footer: React.FC = () => {
 
           {/* Product Categories */}
           <div className="space-y-3">
-            <h4 className="text-xs font-poppins font-semibold text-[#FFF8EC] uppercase tracking-[0.14em]">
+            <h2 className="text-xs font-poppins font-semibold text-[#FFF8EC] uppercase tracking-[0.14em]">
               Homemade Categories
-            </h4>
+            </h2>
             <ul className="space-y-2 text-xs font-lato">
               <li>
                 <Link href="/categories/traditional-snacks" className="hover:text-[#FFF8EC] transition">
@@ -73,12 +73,12 @@ export const Footer: React.FC = () => {
 
           {/* Seller & Cook Links */}
           <div className="space-y-3">
-            <h4 className="text-xs font-poppins font-semibold text-[#FFF8EC] uppercase tracking-[0.14em]">
+            <h2 className="text-xs font-poppins font-semibold text-[#FFF8EC] uppercase tracking-[0.14em]">
               For Homemakers
-            </h4>
+            </h2>
             <ul className="space-y-2 text-xs font-lato">
               <li>
-                <Link href="/become-a-seller" className="hover:text-[#FFF8EC] transition font-semibold text-[#FFE5B8]">
+                <Link href="/seller/register" className="hover:text-[#FFF8EC] transition font-semibold text-[#FFE5B8]">
                   Register Your Kitchen
                 </Link>
               </li>
@@ -107,9 +107,9 @@ export const Footer: React.FC = () => {
 
           {/* Contact & Support */}
           <div className="space-y-3">
-            <h4 className="text-xs font-poppins font-semibold text-[#FFF8EC] uppercase tracking-[0.14em]">
+            <h2 className="text-xs font-poppins font-semibold text-[#FFF8EC] uppercase tracking-[0.14em]">
               Hyderabad Hub
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-xs font-lato">
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#D5B57E] shrink-0 mt-0.5" />

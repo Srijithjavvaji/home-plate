@@ -91,9 +91,9 @@ export const Hero: React.FC = () => {
                   <span className="inline-block text-[10px] font-poppins font-semibold uppercase tracking-[0.14em] bg-[#95815A] text-[#FFF8EC] px-3 py-1 rounded-full">
                     HomePlate Heirloom Edit
                   </span>
-                  <h4 className="text-lg sm:text-xl font-playfair font-bold mt-2 text-[#FFF8EC]">
+                  <h2 className="text-lg sm:text-xl font-playfair font-bold mt-2 text-[#FFF8EC]">
                     Sun-Cured Pickles &amp; Stone-Ground Podis
-                  </h4>
+                  </h2>
                   <p className="text-xs font-lato text-[#FFE5B8]/90 mt-0.5">
                     Prepared in small traditional batches by neighborhood homemakers
                   </p>
