@@ -200,6 +200,7 @@ export const WelcomeLoginScreen: React.FC<WelcomeLoginScreenProps> = ({
                 src={slide.image}
                 alt={slide.title}
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 priority={idx === 0}
                 className="object-cover"
               />
@@ -225,9 +226,9 @@ export const WelcomeLoginScreen: React.FC<WelcomeLoginScreenProps> = ({
               {HOMEMADE_SNACKS_SLIDES[currentSlide].category}
             </span>
 
-            <h3 className="text-xl sm:text-2xl font-playfair font-bold text-[#FFF8EC] tracking-tight leading-snug">
+            <h2 className="text-xl sm:text-2xl font-playfair font-bold text-[#FFF8EC] tracking-tight leading-snug">
               {HOMEMADE_SNACKS_SLIDES[currentSlide].title}
-            </h3>
+            </h2>
 
             <p className="text-xs sm:text-sm font-lato text-[#FFE5B8]/90 line-clamp-2 leading-relaxed">
               {HOMEMADE_SNACKS_SLIDES[currentSlide].subtitle}
@@ -295,7 +296,7 @@ export const WelcomeLoginScreen: React.FC<WelcomeLoginScreenProps> = ({
               Discover the Taste of Homemade
             </h1>
             <p className="text-sm font-lato text-[#7D6A4E]">
-              Sign in to explore fresh, flavorful, organic snacks crafted by verified home cooks.
+              Sign in to order homemade food online from local home chefs — fresh, flavorful, and organic.
             </p>
           </div>
 

@@ -110,7 +110,14 @@ export default function FoodDetailClient({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-10">
             <div className="lg:col-span-6 space-y-4">
               <div className="relative h-80 sm:h-[450px] w-full rounded-2xl overflow-hidden bg-[#F7D9A8] border border-[#E4C99D] shadow-inner">
-                <Image src={food.image_url} alt={food.name} fill priority className="object-cover" />
+                <Image
+                  src={food.image_url}
+                  alt={`${food.name} — homemade delicacy on HomePlate`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  priority
+                  className="object-cover"
+                />
                 <div className="absolute top-4 left-4 flex items-center gap-2">
                   <VegBadge isVeg={food.is_veg} size="md" className="shadow-subtle" />
                   <span className="bg-[#352A1B]/70 backdrop-blur-md text-[#FFF8EC] text-xs font-poppins font-medium px-3 py-1 rounded-full">

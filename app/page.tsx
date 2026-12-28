@@ -5,6 +5,7 @@ import {
   DEFAULT_DESCRIPTION,
   DEFAULT_OG_IMAGE,
   DEFAULT_TITLE,
+  SITE_ALTERNATE_NAME,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/seo";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   },
   description: DEFAULT_DESCRIPTION,
   alternates: {
-    canonical: "/",
+    canonical: `${SITE_URL}/`,
   },
   openGraph: {
     type: "website",
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 896,
-        alt: "HomePlate — Authentic homemade Indian snacks, pickles, podis, and sweets",
+        alt: "HomePlate — Order homemade food online from local home chefs",
       },
     ],
   },
@@ -43,6 +44,24 @@ export const metadata: Metadata = {
   },
 };
 
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  alternateName: SITE_ALTERNATE_NAME,
+  url: `${SITE_URL}/`,
+  description: DEFAULT_DESCRIPTION,
+  inLanguage: "en-IN",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${SITE_URL}/foods?search={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
+  },
+};
+
 export default async function HomePage() {
   const [foods, categories, sellers] = await Promise.all([
     store.getFoods(),
@@ -51,10 +70,16 @@ export default async function HomePage() {
   ]);
 
   return (
-    <HomeRootClient
-      foods={foods}
-      categories={categories}
-      sellers={sellers}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+      <HomeRootClient
+        foods={foods}
+        categories={categories}
+        sellers={sellers}
+      />
+    </>
   );
 }

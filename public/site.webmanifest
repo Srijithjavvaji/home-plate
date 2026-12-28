@@ -1,0 +1,21 @@
+{
+  "name": "HomePlate",
+  "short_name": "HomePlate",
+  "description": "Discover delicious homemade meals, fresh food, snacks and weekend specials from independent home chefs. Explore local food and order with HomePlate.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFE5B8",
+  "theme_color": "#95815A",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -100,6 +100,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             src={category.image_url}
             alt={`${category.name} — homemade collection on HomePlate`}
             fill
+            sizes="100vw"
             priority
             className="object-cover opacity-55"
           />

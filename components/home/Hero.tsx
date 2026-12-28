@@ -83,6 +83,7 @@ export const Hero: React.FC = () => {
                   src="/images/foods/avakaya-pickle.jpg"
                   alt="HomePlate — Authentic Sun-Cured Andhra Avakaya Mango Pickle in Ceramic Barni Jar"
                   fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
                   priority
                   className="object-cover"
                 />

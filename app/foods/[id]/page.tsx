@@ -98,15 +98,6 @@ export default async function FoodDetailsPage({ params }: FoodDetailsPageProps) 
         name: food.seller?.kitchen_name || SITE_NAME,
       },
     },
-    ...(food.total_reviews > 0
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: food.rating.toFixed(1),
-            reviewCount: food.total_reviews,
-          },
-        }
-      : {}),
   };
 
   const breadcrumbSchema = {

@@ -11,6 +11,7 @@ import {
   DEFAULT_DESCRIPTION,
   DEFAULT_OG_IMAGE,
   DEFAULT_TITLE,
+  SITE_ALTERNATE_NAME,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/seo";
@@ -23,9 +24,23 @@ export const metadata: Metadata = {
   },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon-192x192.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   keywords: [
     "HomePlate",
-    "homemade food",
+    "Home Plate",
+    "homemade food online",
+    "local home chefs",
+    "homemade food ordering",
     "homemade Indian snacks",
     "murukku and chakli",
     "Andhra chekkalu",
@@ -35,8 +50,6 @@ export const metadata: Metadata = {
     "bellam sunnundalu",
     "pootharekulu",
     "healthy millet snacks",
-    "traditional savouries",
-    "Hyderabad home cooks",
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -55,7 +68,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     siteName: SITE_NAME,
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
@@ -64,7 +77,7 @@ export const metadata: Metadata = {
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 896,
-        alt: "HomePlate — Authentic homemade Andhra avakaya mango pickle, snacks, and traditional sweets",
+        alt: "HomePlate — Authentic homemade food, pickles, snacks, and traditional sweets from local home chefs",
       },
     ],
   },
@@ -85,34 +98,14 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: SITE_NAME,
-  url: SITE_URL,
-  logo: `${SITE_URL}/images/homeplate-logo.png`,
+  alternateName: SITE_ALTERNATE_NAME,
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/icon-512x512.png`,
   description: DEFAULT_DESCRIPTION,
   email: "support@homeplate.app",
-  telephone: "+91 98765 00000",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Madhapur & Banjara Hills",
-    addressLocality: "Hyderabad",
-    addressRegion: "Telangana",
-    addressCountry: "IN",
-  },
-};
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: SITE_NAME,
-  url: SITE_URL,
-  description: DEFAULT_DESCRIPTION,
-  inLanguage: "en-IN",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${SITE_URL}/foods?search={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
+  areaServed: {
+    "@type": "AdministrativeArea",
+    name: "Hyderabad, Telangana, India",
   },
 };
 
@@ -135,10 +128,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
         <LanguageProvider>
           <AuthProvider>

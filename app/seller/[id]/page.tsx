@@ -87,6 +87,7 @@ export default async function SellerProfilePage({ params }: SellerPageProps) {
               src={seller.banner_url || "/images/foods/kandi-podi.jpg"}
               alt={`${seller.kitchen_name} homemade food banner`}
               fill
+              sizes="(max-width: 1280px) 100vw, 1200px"
               priority
               className="object-cover"
             />
@@ -99,6 +100,7 @@ export default async function SellerProfilePage({ params }: SellerPageProps) {
                 src={seller.logo_url || "/images/homeplate-logo.png"}
                 alt={`${seller.kitchen_name} logo`}
                 fill
+                sizes="112px"
                 className="object-cover"
               />
             </div>
